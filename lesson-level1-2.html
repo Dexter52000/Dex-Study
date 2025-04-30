@@ -25,10 +25,14 @@
             width: 100%;
             height: 100%;
             background-color: #FFC278;
+            background-image: radial-gradient(#FFCE89 15%, transparent 16%), 
+                              radial-gradient(#F9B054 15%, transparent 16%);
+            background-size: 12px 12px;
+            background-position: 0 0, 6px 6px;
             border-radius: 50%;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
             border: 8px solid #E89B3D;
         }
         .pizza-topping {
@@ -37,6 +41,8 @@
             height: 16px;
             background-color: #D62828;
             border-radius: 50%;
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 
+                        inset 0 -2px 3px rgba(0, 0, 0, 0.2);
         }
         .slice-line {
             position: absolute;
@@ -44,9 +50,10 @@
             left: 50%;
             width: 50%;
             height: 2px;
-            background-color: #E89B3D;
+            background-color: #B97122;
             transform-origin: left;
             z-index: 2;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
         .slice {
             position: absolute;
@@ -55,19 +62,39 @@
             clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 50% 100%);
             transform-origin: left center;
             background-color: #FFC278;
+            background-image: radial-gradient(#FFCE89 15%, transparent 16%), 
+                              radial-gradient(#F9B054 15%, transparent 16%);
+            background-size: 12px 12px;
+            background-position: 0 0, 6px 6px;
             transition: all 0.3s ease;
         }
         .slice.selected {
             filter: brightness(1.1);
             box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.7);
             z-index: 5;
+            transform: scale(1.05) translateX(5px);
         }
         .slice.moved {
             opacity: 0.4;
+            transform: scale(0.95);
         }
         .pizza-result {
             background-color: #FFC278;
+            background-image: radial-gradient(#FFCE89 15%, transparent 16%), 
+                              radial-gradient(#F9B054 15%, transparent 16%);
+            background-size: 12px 12px;
+            background-position: 0 0, 6px 6px;
             border: 8px solid #E89B3D;
+        }
+        .pizza-crust {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: inset 0 0 0 8px rgba(179, 104, 32, 0.3);
         }
         .progress-step {
             width: 36px;
@@ -273,28 +300,49 @@
         // Function to randomly distribute pizza toppings
         function addPizzaToppings(pizza) {
             const pizzaSize = 220; // Size of pizza in pixels
-            const numToppings = 8;
+            const numToppings = 14; // More toppings for better coverage
             
             // Clear existing toppings
             const toppings = pizza.querySelectorAll('.pizza-topping');
             toppings.forEach(topping => topping.remove());
             
+            // Different topping types
+            const toppingTypes = [
+                { color: '#D62828', size: '16px' },  // Pepperoni
+                { color: '#2D6A4F', size: '12px' },  // Green peppers
+                { color: '#9E2A2B', size: '10px' }   // Tomatoes
+            ];
+            
             for (let i = 0; i < numToppings; i++) {
                 const topping = document.createElement('div');
                 topping.className = 'pizza-topping';
                 
-                // Random position within the circle
-                let angle = Math.random() * Math.PI * 2;
-                let radius = Math.random() * (pizzaSize/2 - 30) + 20;
+                // Get random topping type
+                const toppingType = toppingTypes[Math.floor(Math.random() * toppingTypes.length)];
+                topping.style.backgroundColor = toppingType.color;
+                topping.style.width = toppingType.size;
+                topping.style.height = toppingType.size;
                 
-                let x = Math.cos(angle) * radius + pizzaSize/2 - 8;
-                let y = Math.sin(angle) * radius + pizzaSize/2 - 8;
+                // Random position within the circle, avoiding the very center
+                let angle = Math.random() * Math.PI * 2;
+                let radius = 20 + (Math.random() * (pizzaSize/2 - 50));
+                
+                let x = Math.cos(angle) * radius + pizzaSize/2 - parseInt(toppingType.size)/2;
+                let y = Math.sin(angle) * radius + pizzaSize/2 - parseInt(toppingType.size)/2;
                 
                 topping.style.left = x + 'px';
                 topping.style.top = y + 'px';
                 
+                // Add a subtle 3D effect with transform
+                topping.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
                 pizza.appendChild(topping);
             }
+            
+            // Add crust effect
+            const crust = document.createElement('div');
+            crust.className = 'pizza-crust';
+            pizza.appendChild(crust);
         }
         
         // Function to create pizza slices
@@ -303,20 +351,54 @@
             const existingSlices = pizzaElement.querySelectorAll('.slice, .slice-line');
             existingSlices.forEach(slice => slice.remove());
             
+            // Calculate the angle for each slice
+            const sliceAngle = 360 / numSlices;
+            
             for (let i = 0; i < numSlices; i++) {
                 // Create slice divider line
                 const line = document.createElement('div');
                 line.className = 'slice-line';
-                line.style.transform = `rotate(${(360 / numSlices) * i}deg)`;
+                line.style.transform = `rotate(${sliceAngle * i}deg)`;
                 pizzaElement.appendChild(line);
                 
-                // Create slice
+                // Create slice with precise clipping
                 const slice = document.createElement('div');
                 slice.className = 'slice';
                 slice.dataset.index = i;
                 slice.dataset.pizza = id;
-                slice.style.transform = `rotate(${(360 / numSlices) * i}deg)`;
-                slice.style.clipPath = `polygon(50% 50%, ${50 - 50 * Math.sin(2 * Math.PI / numSlices / 2)}% ${50 - 50 * Math.cos(2 * Math.PI / numSlices / 2)}%, ${50 + 50 * Math.sin(2 * Math.PI / numSlices / 2)}% ${50 - 50 * Math.cos(2 * Math.PI / numSlices / 2)}%)`;
+                
+                // Calculate the slice angle in radians for accurate clipping
+                const startAngle = (sliceAngle * i) * (Math.PI / 180);
+                const endAngle = (sliceAngle * (i + 1)) * (Math.PI / 180);
+                
+                // Calculate points for the clip path polygon
+                const centerX = 50;
+                const centerY = 50;
+                
+                // First point is the center of the pizza
+                let clipPath = `polygon(${centerX}% ${centerY}%`;
+                
+                // Add edge points (more points for smoother curve)
+                const numPoints = 10; // More points = smoother curve
+                for (let j = 0; j <= numPoints; j++) {
+                    const angle = startAngle + (j / numPoints) * (endAngle - startAngle);
+                    const x = centerX + 50 * Math.cos(angle);
+                    const y = centerY + 50 * Math.sin(angle);
+                    clipPath += `, ${x}% ${y}%`;
+                }
+                
+                // Close the polygon
+                clipPath += `)`;
+                slice.style.clipPath = clipPath;
+                
+                // Position and rotate the slice
+                slice.style.transform = `rotate(${sliceAngle * i}deg)`;
+                
+                // Add toppings specific to this slice - a nice touch!
+                if (id === "result") {
+                    // Add a subtle shadow effect to show dimension
+                    slice.style.boxShadow = "inset 0 0 10px rgba(0,0,0,0.1)";
+                }
                 
                 pizzaElement.appendChild(slice);
             }
@@ -394,33 +476,51 @@
                 // Show the result container
                 resultContainer.classList.remove('hidden');
                 
-                // Mark selected slices as moved
+                // Mark selected slices as moved with animation
                 pizza1.querySelectorAll('.slice.selected').forEach(slice => {
                     slice.classList.add('moved');
+                    // Add a subtle animation effect
+                    slice.style.transition = 'all 0.5s ease';
                 });
                 
                 pizza2.querySelectorAll('.slice.selected').forEach(slice => {
                     slice.classList.add('moved');
+                    // Add a subtle animation effect
+                    slice.style.transition = 'all 0.5s ease';
                 });
                 
-                // Create result pizza
-                while (pizzaResult.firstChild) {
-                    pizzaResult.removeChild(pizzaResult.firstChild);
-                }
-                
+                // Create result pizza with animation
+                pizzaResult.innerHTML = ''; // Clear previous result
                 addPizzaToppings(pizzaResult);
                 createPizzaSlices(pizzaResult, 'result', numSlices);
                 
-                // Highlight the correct number of slices in the result
+                // Highlight the correct number of slices in the result with animated appearance
                 const resultSlices = pizzaResult.querySelectorAll('.slice');
-                for (let i = 0; i < totalSelectedSlices && i < resultSlices.length; i++) {
-                    resultSlices[i].classList.add('selected');
+                for (let i = 0; i < resultSlices.length; i++) {
+                    if (i < totalSelectedSlices) {
+                        setTimeout(() => {
+                            resultSlices[i].classList.add('selected');
+                        }, i * 100); // Staggered animation
+                    }
                 }
                 
-                // Update the fraction and equation
-                document.getElementById('fraction-result').textContent = `${totalSelectedSlices}/${numSlices}`;
-                document.getElementById('equation').textContent = 
-                    `${selectedSlices1.length}/${numSlices} + ${selectedSlices2.length}/${numSlices} = ${totalSelectedSlices}/${numSlices}`;
+                // Update the fraction and equation with animation
+                const fractionResult = document.getElementById('fraction-result');
+                fractionResult.style.opacity = '0';
+                setTimeout(() => {
+                    fractionResult.textContent = `${totalSelectedSlices}/${numSlices}`;
+                    fractionResult.style.opacity = '1';
+                    fractionResult.style.transition = 'opacity 0.5s ease';
+                }, 300);
+                
+                const equation = document.getElementById('equation');
+                equation.style.opacity = '0';
+                setTimeout(() => {
+                    equation.textContent = 
+                        `${selectedSlices1.length}/${numSlices} + ${selectedSlices2.length}/${numSlices} = ${totalSelectedSlices}/${numSlices}`;
+                    equation.style.opacity = '1';
+                    equation.style.transition = 'opacity 0.5s ease';
+                }, 500);
                 
                 // Disable the add button after showing result
                 addSlicesBtn.disabled = true;
