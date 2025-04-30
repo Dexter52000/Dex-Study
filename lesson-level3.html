@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex'Study - Level 3: Fraction Comparison</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F9F9F9;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .pizza-plate {
+            background: #FFF9F5;
+            border: 2px solid #F0E0D0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .pizza-two-fifths {
+            background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=700');
+            background-size: cover;
+            background-position: center;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+        .pizza-three-eighths {
+            background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=700');
+            background-size: cover;
+            background-position: center;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B, #FF9B6B);
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+        .feedback-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+        .feedback-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #E0E0E0;
+            margin: 0 4px;
+        }
+        .dot.active {
+            background-color: #FF6B6B;
+        }
+        .character {
+            transition: transform 0.3s ease;
+        }
+        .character.winner {
+            transform: translateY(-10px);
+        }
+        .tab-button.active {
+            background-color: white;
+            color: #FF6B6B;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .fraction-slice {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <a href="home.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-arrow-left text-gray-500"></i>
+        </a>
+        <h1 class="text-lg font-bold">Level 3: Fraction Comparison</h1>
+        <div class="w-10 h-10"></div> <!-- Spacer for centering the title -->
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-dots">
+        <div class="dot active"></div>
+        <div class="dot active"></div>
+        <div class="dot active"></div>
+    </div>
+
+    <!-- Step 1: Introduction -->
+    <div id="step1" class="px-6 py-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="flex mb-3">
+                <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-greater-than text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg">Comparing Fractions</h2>
+                    <p class="text-gray-500 text-sm">Which pizza slice is bigger?</p>
+                </div>
+            </div>
+            <p class="mb-4 text-sm text-gray-700">
+                Today we'll learn how to compare fractions to see which is larger. We'll compare <span class="font-bold text-orange-500">2/5</span> and <span class="font-bold text-blue-500">3/8</span> using two different methods.
+            </p>
+            
+            <!-- Visual representation of the two fractions -->
+            <div class="flex items-center justify-between mt-6 mb-4">
+                <div class="text-center">
+                    <div class="character relative">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden mx-auto">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Character 1" class="w-full h-full object-cover">
+                        </div>
+                        <div class="pizza-two-fifths w-24 h-24 rounded-full overflow-hidden relative mx-auto mt-2">
+                            <div class="absolute top-0 right-0 bottom-0 left-2/5 bg-white"></div>
+                        </div>
+                        <p class="text-sm font-medium mt-2 text-orange-500">2/5</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold">VS</div>
+                </div>
+                <div class="text-center">
+                    <div class="character relative">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden mx-auto">
+                            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=150" alt="Character 2" class="w-full h-full object-cover">
+                        </div>
+                        <div class="pizza-three-eighths w-24 h-24 rounded-full overflow-hidden relative mx-auto mt-2">
+                            <div class="absolute top-0 right-0 bottom-0 left-3/8 bg-white"></div>
+                        </div>
+                        <p class="text-sm font-medium mt-2 text-blue-500">3/8</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-sm text-gray-700 mt-4">
+                Can you tell which fraction is bigger just by looking?<br>
+                Let's learn how to compare them!
+            </p>
+        </div>
+        <button id="nextToStep2" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Let's Compare! <i class="fas fa-chevron-right ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 2: Comparison Methods -->
+    <div id="step2" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <h2 class="font-bold text-lg mb-3">Two Ways to Compare</h2>
+            
+            <!-- Method Tabs -->
+            <div class="flex rounded-xl bg-gray-100 p-1 mb-4">
+                <button id="visual-tab" class="tab-button active text-sm py-2 px-4 rounded-lg flex-1 text-center font-medium">
+                    <i class="fas fa-eye mr-1"></i> Visual Method
+                </button>
+                <button id="math-tab" class="tab-button text-sm py-2 px-4 rounded-lg flex-1 text-center font-medium">
+                    <i class="fas fa-calculator mr-1"></i> Math Method
+                </button>
+            </div>
+            
+            <!-- Visual Method Tab Content -->
+            <div id="visual-method" class="tab-content active">
+                <p class="text-sm text-gray-700 mb-4">
+                    We can compare fractions by converting them to the same denominator and comparing the pieces visually.
+                </p>
+                
+                <!-- Common Denominator Explanation -->
+                <div class="bg-gray-50 p-3 rounded-xl mb-4">
+                    <p class="text-sm text-gray-700 mb-2">
+                        To compare <span class="font-medium text-orange-500">2/5</span> and <span class="font-medium text-blue-500">3/8</span>, we need a common denominator.
+                    </p>
+                    <p class="text-sm text-gray-700">
+                        The least common multiple (LCM) of 5 and 8 is <span class="font-medium">40</span>.
+                    </p>
+                </div>
+                
+                <!-- Visual Conversion -->
+                <div class="flex justify-between items-center mt-5 mb-4">
+                    <div class="text-center">
+                        <div class="relative w-28 h-28 mx-auto">
+                            <div class="absolute inset-0 rounded-full border-2 border-orange-200 bg-orange-50"></div>
+                            <!-- Visual representation of 2/5 = 16/40 -->
+                            <div class="absolute inset-0 rounded-full overflow-hidden">
+                                <div id="two-fifths-visual" class="absolute top-0 left-0 bottom-0 w-[40%] bg-orange-200 border-r-2 border-orange-100"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium mt-2">
+                            <span class="text-orange-500">2/5</span> = <span class="text-orange-500">16/40</span>
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <div class="relative w-28 h-28 mx-auto">
+                            <div class="absolute inset-0 rounded-full border-2 border-blue-200 bg-blue-50"></div>
+                            <!-- Visual representation of 3/8 = 15/40 -->
+                            <div class="absolute inset-0 rounded-full overflow-hidden">
+                                <div id="three-eighths-visual" class="absolute top-0 left-0 bottom-0 w-[37.5%] bg-blue-200 border-r-2 border-blue-100"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium mt-2">
+                            <span class="text-blue-500">3/8</span> = <span class="text-blue-500">15/40</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <p class="text-sm text-gray-700 mb-2">Now we can see which is bigger:</p>
+                    <button id="visual-compare-btn" class="bg-orange-100 text-orange-700 py-2 px-6 rounded-lg text-sm font-medium">
+                        Compare Visually
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Math Method Tab Content -->
+            <div id="math-method" class="tab-content">
+                <p class="text-sm text-gray-700 mb-4">
+                    We can use math to convert fractions to the same denominator and compare them.
+                </p>
+                
+                <!-- Calculator steps -->
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <h3 class="text-sm font-medium text-gray-700 mb-2">Find the common denominator:</h3>
+                    <div class="mb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm">Denominator 1:</span>
+                            <span class="text-sm font-medium">5</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm">Denominator 2:</span>
+                            <span class="text-sm font-medium">8</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">LCM:</span>
+                            <span class="text-sm font-medium">40</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-sm font-medium text-gray-700 mb-2">Convert fractions:</h3>
+                    <div class="space-y-2">
+                        <div class="bg-white p-2 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-orange-500 font-medium">2/5</span>
+                                <span class="text-sm text-gray-500">= 2 × 8 / 5 × 8</span>
+                                <span class="text-sm text-orange-500 font-medium">= 16/40</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-blue-500 font-medium">3/8</span>
+                                <span class="text-sm text-gray-500">= 3 × 5 / 8 × 5</span>
+                                <span class="text-sm text-blue-500 font-medium">= 15/40</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <p class="text-sm text-gray-700 mb-2">Now we can compare the numerators:</p>
+                    <button id="math-compare-btn" class="bg-blue-100 text-blue-700 py-2 px-6 rounded-lg text-sm font-medium">
+                        Compare with Math
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="comparison-result" class="feedback-container bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                    <i class="fas fa-check text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg text-green-500">Correct!</h3>
+                <div class="flex items-center justify-center space-x-4 mt-4">
+                    <div class="text-center">
+                        <span class="text-xl font-bold text-orange-500">2/5</span>
+                        <p class="text-sm text-gray-700 mt-1">= 16/40</p>
+                    </div>
+                    <div class="text-2xl text-green-500">&gt;</div>
+                    <div class="text-center">
+                        <span class="text-xl font-bold text-blue-500">3/8</span>
+                        <p class="text-sm text-gray-700 mt-1">= 15/40</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-700 mt-4">
+                    Since 16 is greater than 15, we know that 2/5 is greater than 3/8!
+                </p>
+            </div>
+        </div>
+
+        <button id="completeLevel" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold opacity-50 pointer-events-none">
+            Continue <i class="fas fa-check ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 3: Practice Exercise -->
+    <div id="step3" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <h2 class="font-bold text-lg mb-3">Now You Try!</h2>
+            <p class="text-sm text-gray-700 mb-4">
+                Which fraction is larger: <span class="font-medium text-orange-500">3/4</span> or <span class="font-medium text-blue-500">2/3</span>?
+            </p>
+            
+            <!-- Fractions to Compare -->
+            <div class="flex items-center justify-between mt-5 mb-6">
+                <div class="text-center">
+                    <div class="pizza-plate rounded-full w-28 h-28 flex items-center justify-center">
+                        <div class="relative w-24 h-24 rounded-full overflow-hidden">
+                            <div class="absolute inset-0 bg-orange-200"></div>
+                            <div class="absolute top-0 right-0 w-1/4 h-full bg-white"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm font-medium mt-2 text-orange-500">3/4</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-400">OR</div>
+                </div>
+                <div class="text-center">
+                    <div class="pizza-plate rounded-full w-28 h-28 flex items-center justify-center">
+                        <div class="relative w-24 h-24 rounded-full overflow-hidden">
+                            <div class="absolute inset-0 bg-blue-200"></div>
+                            <div class="absolute top-0 right-0 w-1/3 h-full bg-white"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm font-medium mt-2 text-blue-500">2/3</p>
+                </div>
+            </div>
+            
+            <!-- Answer Buttons -->
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <button id="answer-3-4" class="answer-btn bg-orange-100 text-orange-700 py-3 rounded-xl text-center font-medium">
+                    3/4 is larger
+                </button>
+                <button id="answer-2-3" class="answer-btn bg-blue-100 text-blue-700 py-3 rounded-xl text-center font-medium">
+                    2/3 is larger
+                </button>
+                <button id="answer-equal" class="answer-btn bg-gray-100 text-gray-700 py-3 rounded-xl text-center font-medium col-span-2">
+                    They are equal
+                </button>
+            </div>
+        </div>
+        
+        <div id="practice-result" class="feedback-container bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center">
+                <div id="practice-correct" class="hidden">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                        <i class="fas fa-check text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-green-500">Correct!</h3>
+                    <p class="text-sm text-gray-700 my-3">
+                        <span class="font-medium text-orange-500">3/4 = 9/12</span><br>
+                        <span class="font-medium text-blue-500">2/3 = 8/12</span><br>
+                        Since 9 > 8, we know that 3/4 > 2/3
+                    </p>
+                </div>
+                <div id="practice-incorrect" class="hidden">
+                    <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                        <i class="fas fa-times text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-red-500">Try Again</h3>
+                    <p class="text-sm text-gray-700 my-3">
+                        Let's convert both fractions to the same denominator and compare them.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <button id="finishLevel" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold opacity-50 pointer-events-none">
+            Finish Level <i class="fas fa-check ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 4: Completion & Explanation -->
+    <div id="step4" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center mb-5">
+                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                    <i class="fas fa-trophy text-3xl"></i>
+                </div>
+                <h2 class="font-bold text-xl">Great Job!</h2>
+                <p class="text-sm text-gray-700 mt-2">
+                    You've mastered comparing fractions!
+                </p>
+            </div>
+
+            <div class="p-4 bg-orange-50 rounded-xl mb-4">
+                <h3 class="font-bold text-md text-orange-700 mb-2">What you learned:</h3>
+                <ul class="text-sm text-gray-700 space-y-2">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>To compare fractions, convert them to a <b>common denominator</b></span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>Once the denominators are the same, compare the <b>numerators</b></span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>The fraction with the larger numerator is <b>larger</b></span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>You can use visual or mathematical methods to compare</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <div class="text-center">
+                    <div class="rounded-full bg-yellow-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-star text-yellow-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">5 Stars</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-blue-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-check text-blue-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">3/4 Completed</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-green-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-bolt text-green-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">+100 XP</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex space-x-3">
+            <a href="home.html" class="bg-gray-200 py-3 px-6 rounded-full w-1/2 text-center font-semibold text-gray-700">
+                Go Home
+            </a>
+            <a href="lesson-level4.html" class="btn-primary text-white py-3 px-6 rounded-full w-1/2 text-center font-semibold">
+                Next Level <i class="fas fa-chevron-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between steps
+        document.getElementById('nextToStep2').addEventListener('click', function() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        });
+
+        // Tab switching
+        document.getElementById('visual-tab').addEventListener('click', function() {
+            // Activate visual tab
+            this.classList.add('active');
+            document.getElementById('math-tab').classList.remove('active');
+            
+            // Show visual content, hide math content
+            document.getElementById('visual-method').classList.add('active');
+            document.getElementById('math-method').classList.remove('active');
+        });
+        
+        document.getElementById('math-tab').addEventListener('click', function() {
+            // Activate math tab
+            this.classList.add('active');
+            document.getElementById('visual-tab').classList.remove('active');
+            
+            // Show math content, hide visual content
+            document.getElementById('math-method').classList.add('active');
+            document.getElementById('visual-method').classList.remove('active');
+        });
+        
+        // Visual comparison button
+        document.getElementById('visual-compare-btn').addEventListener('click', function() {
+            // Animate the visual comparison
+            document.getElementById('two-fifths-visual').style.width = '40%';
+            document.getElementById('three-eighths-visual').style.width = '37.5%';
+            
+            // Show comparison result
+            setTimeout(() => {
+                document.getElementById('comparison-result').classList.add('feedback-visible');
+                document.getElementById('completeLevel').classList.remove('opacity-50', 'pointer-events-none');
+            }, 1000);
+        });
+        
+        // Math comparison button
+        document.getElementById('math-compare-btn').addEventListener('click', function() {
+            // Show comparison result
+            document.getElementById('comparison-result').classList.add('feedback-visible');
+            document.getElementById('completeLevel').classList.remove('opacity-50', 'pointer-events-none');
+        });
+        
+        // Continue to practice exercise
+        document.getElementById('completeLevel').addEventListener('click', function() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        });
+        
+        // Answer buttons for practice
+        document.querySelectorAll('.answer-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Check if answer is correct (3/4 is larger)
+                const isCorrect = this.id === 'answer-3-4';
+                const resultContainer = document.getElementById('practice-result');
+                
+                // Show appropriate feedback
+                resultContainer.classList.add('feedback-visible');
+                
+                if (isCorrect) {
+                    document.getElementById('practice-correct').classList.remove('hidden');
+                    document.getElementById('practice-incorrect').classList.add('hidden');
+                    document.getElementById('finishLevel').classList.remove('opacity-50', 'pointer-events-none');
+                } else {
+                    document.getElementById('practice-incorrect').classList.remove('hidden');
+                    document.getElementById('practice-correct').classList.add('hidden');
+                }
+                
+                // Highlight selected button
+                document.querySelectorAll('.answer-btn').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-green-500', 'ring-red-500');
+                });
+                
+                this.classList.add('ring-2');
+                if (isCorrect) {
+                    this.classList.add('ring-green-500');
+                } else {
+                    this.classList.add('ring-red-500');
+                }
+            });
+        });
+        
+        // Finish level button
+        document.getElementById('finishLevel').addEventListener('click', function() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html> 

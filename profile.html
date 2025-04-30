@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex'Study - My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F9F9F9;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .achievement {
+            transition: all 0.2s ease;
+        }
+        .achievement:hover {
+            transform: scale(1.03);
+        }
+        .badge {
+            transition: all 0.3s ease;
+        }
+        .badge:hover {
+            transform: rotate(10deg);
+        }
+        .input-field {
+            background-color: #F3F4F6;
+            border-radius: 12px;
+            padding: 12px 16px;
+            width: 100%;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            background-color: white;
+        }
+        .avatar-option {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .avatar-option:hover {
+            transform: scale(1.05);
+        }
+        .avatar-option.selected {
+            border: 3px solid #FF6B6B;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <a href="settings.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-arrow-left text-gray-500"></i>
+        </a>
+        <h1 class="text-lg font-bold">My Profile</h1>
+        <button id="edit-toggle" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-pencil-alt text-gray-500"></i>
+        </button>
+    </div>
+
+    <!-- Main Content - View Mode -->
+    <div id="view-mode" class="px-6 py-4">
+        <!-- Profile Picture & Name -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm mb-6 text-center">
+            <div class="mb-4 flex justify-center">
+                <div class="w-24 h-24 bg-gray-200 rounded-full overflow-hidden">
+                    <img id="profile-image" src="https://images.unsplash.com/photo-1587616215342-ca7004354a3b?w=150" alt="Child avatar" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <h2 class="font-bold text-xl" id="profile-name">Pizza Chef</h2>
+            <p class="text-gray-500 text-sm" id="profile-grade">Grade 4</p>
+            <div class="mt-3 flex justify-center items-center">
+                <div class="bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full py-1 px-3 flex items-center">
+                    <i class="fas fa-star text-yellow-500 mr-1"></i>
+                    <span id="profile-level">Fraction Master</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-6">
+            <h2 class="font-bold text-lg mb-4">My Learning Stats</h2>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-blue-50 rounded-xl p-3 text-center">
+                    <p class="text-blue-600 font-bold text-xl" id="lessons-completed">12</p>
+                    <p class="text-blue-800 text-xs">Lessons</p>
+                </div>
+                <div class="bg-green-50 rounded-xl p-3 text-center">
+                    <p class="text-green-600 font-bold text-xl" id="practice-minutes">95</p>
+                    <p class="text-green-800 text-xs">Minutes</p>
+                </div>
+                <div class="bg-purple-50 rounded-xl p-3 text-center">
+                    <p class="text-purple-600 font-bold text-xl" id="correct-answers">87%</p>
+                    <p class="text-purple-800 text-xs">Accuracy</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Achievements -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-6">
+            <h2 class="font-bold text-lg mb-4">My Achievements</h2>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <div class="achievement p-2 w-24 text-center">
+                    <div class="badge w-14 h-14 mx-auto rounded-full bg-yellow-100 flex items-center justify-center">
+                        <i class="fas fa-pizza-slice text-yellow-600 text-2xl"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">Pizza Master</p>
+                </div>
+                <div class="achievement p-2 w-24 text-center">
+                    <div class="badge w-14 h-14 mx-auto rounded-full bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-equals text-blue-600 text-2xl"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">Equivalent Pro</p>
+                </div>
+                <div class="achievement p-2 w-24 text-center">
+                    <div class="badge w-14 h-14 mx-auto rounded-full bg-green-100 flex items-center justify-center">
+                        <i class="fas fa-plus text-green-600 text-2xl"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">Addition Ace</p>
+                </div>
+                <div class="achievement p-2 w-24 text-center">
+                    <div class="badge w-14 h-14 mx-auto rounded-full bg-purple-100 flex items-center justify-center">
+                        <i class="fas fa-less-than text-purple-600 text-2xl"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">Compare King</p>
+                </div>
+                <div class="achievement p-2 w-24 text-center">
+                    <div class="badge w-14 h-14 mx-auto rounded-full bg-gray-100 flex items-center justify-center">
+                        <i class="fas fa-question text-gray-400 text-2xl"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium text-gray-500">Locked</p>
+                </div>
+                <div class="achievement p-2 w-24 text-center">
+                    <div class="badge w-14 h-14 mx-auto rounded-full bg-gray-100 flex items-center justify-center">
+                        <i class="fas fa-question text-gray-400 text-2xl"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium text-gray-500">Locked</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-6">
+            <h2 class="font-bold text-lg mb-4">Recent Activity</h2>
+            <div class="space-y-3">
+                <div class="flex items-center p-2 border-b border-gray-100">
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-check text-green-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-sm">Completed Boss Level</h3>
+                        <p class="text-gray-500 text-xs">2 days ago</p>
+                    </div>
+                    <div class="ml-auto">
+                        <span class="bg-green-100 text-green-800 text-xs rounded-full py-1 px-2">+50 points</span>
+                    </div>
+                </div>
+                <div class="flex items-center p-2 border-b border-gray-100">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-trophy text-blue-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-sm">Earned "Compare King" Badge</h3>
+                        <p class="text-gray-500 text-xs">3 days ago</p>
+                    </div>
+                    <div class="ml-auto">
+                        <span class="bg-blue-100 text-blue-800 text-xs rounded-full py-1 px-2">New Badge</span>
+                    </div>
+                </div>
+                <div class="flex items-center p-2">
+                    <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-graduation-cap text-purple-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-sm">Completed Fraction Comparison</h3>
+                        <p class="text-gray-500 text-xs">4 days ago</p>
+                    </div>
+                    <div class="ml-auto">
+                        <span class="bg-purple-100 text-purple-800 text-xs rounded-full py-1 px-2">+30 points</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content - Edit Mode (Hidden by default) -->
+    <div id="edit-mode" class="px-6 py-4 hidden">
+        <form id="profile-form">
+            <!-- Profile Picture Selection -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+                <h2 class="font-bold text-lg mb-4">Choose Avatar</h2>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="avatar-option rounded-full overflow-hidden w-20 h-20" data-src="https://images.unsplash.com/photo-1587616215342-ca7004354a3b?w=150">
+                        <img src="https://images.unsplash.com/photo-1587616215342-ca7004354a3b?w=150" alt="Avatar option 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="avatar-option rounded-full overflow-hidden w-20 h-20" data-src="https://images.unsplash.com/photo-1546539782-6fc531453083?w=150">
+                        <img src="https://images.unsplash.com/photo-1546539782-6fc531453083?w=150" alt="Avatar option 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="avatar-option rounded-full overflow-hidden w-20 h-20" data-src="https://images.unsplash.com/photo-1574359411659-15573a27145d?w=150">
+                        <img src="https://images.unsplash.com/photo-1574359411659-15573a27145d?w=150" alt="Avatar option 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="avatar-option rounded-full overflow-hidden w-20 h-20" data-src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=150">
+                        <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=150" alt="Avatar option 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="avatar-option rounded-full overflow-hidden w-20 h-20" data-src="https://images.unsplash.com/photo-1599612554980-722c3c50b077?w=150">
+                        <img src="https://images.unsplash.com/photo-1599612554980-722c3c50b077?w=150" alt="Avatar option 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="avatar-option rounded-full overflow-hidden w-20 h-20" data-src="https://images.unsplash.com/photo-1605350503925-ca7b0275c039?w=150">
+                        <img src="https://images.unsplash.com/photo-1605350503925-ca7b0275c039?w=150" alt="Avatar option 6" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Information -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+                <h2 class="font-bold text-lg mb-4">Personal Information</h2>
+                
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                    <input type="text" id="name" class="input-field" placeholder="Your name" value="Pizza Chef">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="grade" class="block text-sm font-medium text-gray-700 mb-1">Grade</label>
+                    <select id="grade" class="input-field">
+                        <option value="Grade 2">Grade 2</option>
+                        <option value="Grade 3">Grade 3</option>
+                        <option value="Grade 4" selected>Grade 4</option>
+                        <option value="Grade 5">Grade 5</option>
+                        <option value="Grade 6">Grade 6</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="favorite-subject" class="block text-sm font-medium text-gray-700 mb-1">Favorite Subject</label>
+                    <select id="favorite-subject" class="input-field">
+                        <option value="Math" selected>Math</option>
+                        <option value="Science">Science</option>
+                        <option value="Reading">Reading</option>
+                        <option value="Art">Art</option>
+                        <option value="Music">Music</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Save / Cancel Buttons -->
+            <div class="flex gap-4">
+                <button type="button" id="cancel-edit" class="flex-1 py-3 px-6 rounded-full bg-gray-200 text-gray-700 font-semibold">
+                    Cancel
+                </button>
+                <button type="submit" id="save-profile" class="flex-1 py-3 px-6 rounded-full bg-red-500 text-white font-semibold">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Toggle between view and edit modes
+        const viewMode = document.getElementById('view-mode');
+        const editMode = document.getElementById('edit-mode');
+        const editToggle = document.getElementById('edit-toggle');
+        const cancelEdit = document.getElementById('cancel-edit');
+        const profileForm = document.getElementById('profile-form');
+        
+        editToggle.addEventListener('click', function() {
+            viewMode.classList.add('hidden');
+            editMode.classList.remove('hidden');
+            editToggle.style.visibility = 'hidden';
+        });
+        
+        cancelEdit.addEventListener('click', function() {
+            editMode.classList.add('hidden');
+            viewMode.classList.remove('hidden');
+            editToggle.style.visibility = 'visible';
+        });
+        
+        // Avatar selection
+        const avatarOptions = document.querySelectorAll('.avatar-option');
+        let selectedAvatar = document.querySelector('.avatar-option[data-src="' + document.getElementById('profile-image').src + '"]');
+        
+        if (selectedAvatar) {
+            selectedAvatar.classList.add('selected');
+        }
+        
+        avatarOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                avatarOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedAvatar = this;
+            });
+        });
+        
+        // Form submission
+        profileForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Update profile with form values
+            const name = document.getElementById('name').value;
+            const grade = document.getElementById('grade').value;
+            
+            document.getElementById('profile-name').textContent = name;
+            document.getElementById('profile-grade').textContent = grade;
+            
+            if (selectedAvatar) {
+                document.getElementById('profile-image').src = selectedAvatar.getAttribute('data-src');
+            }
+            
+            // Switch back to view mode
+            editMode.classList.add('hidden');
+            viewMode.classList.remove('hidden');
+            editToggle.style.visibility = 'visible';
+            
+            // Show confirmation message
+            const confirm = document.createElement('div');
+            confirm.className = 'fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-green-100 text-green-800 py-2 px-4 rounded-full shadow-lg';
+            confirm.textContent = 'Profile updated successfully!';
+            document.body.appendChild(confirm);
+            
+            setTimeout(() => {
+                confirm.remove();
+            }, 3000);
+        });
+        
+        // Achievement tooltips
+        document.querySelectorAll('.achievement').forEach(achievement => {
+            achievement.addEventListener('click', function() {
+                const badgeName = this.querySelector('p').textContent;
+                
+                if (badgeName !== 'Locked') {
+                    alert(`${badgeName}: You've mastered ${badgeName.split(' ')[0]} in fractions!`);
+                } else {
+                    alert('Complete more lessons to unlock this achievement!');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

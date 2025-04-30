@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex'Study - Boss Level: Fraction Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F9F9F9;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .pizza-plate {
+            background: #FFF9F5;
+            border: 2px solid #F0E0D0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .pizza {
+            background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=700');
+            background-size: cover;
+            background-position: center;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B, #FF9B6B);
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+        .feedback-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+        .feedback-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #E0E0E0;
+            margin: 0 4px;
+        }
+        .dot.active {
+            background-color: #FF6B6B;
+        }
+        .challenge-card {
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .challenge-card:active {
+            transform: scale(0.98);
+        }
+        .timer-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #E0E0E0;
+            overflow: hidden;
+        }
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, #FF9B6B, #FF6B6B);
+            transition: width 1s linear;
+        }
+        .tool {
+            transition: all 0.2s ease;
+        }
+        .tool:active {
+            transform: scale(0.95);
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 107, 107, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+            }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        .challenge-content {
+            display: none;
+        }
+        .challenge-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <a href="home.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-arrow-left text-gray-500"></i>
+        </a>
+        <h1 class="text-lg font-bold">Boss Level: Fraction Master</h1>
+        <div class="w-10 h-10"></div> <!-- Spacer for centering the title -->
+    </div>
+
+    <!-- Introduction Screen -->
+    <div id="intro-screen" class="px-6 py-4">
+        <div class="bg-gradient-to-br from-purple-600 to-pink-500 rounded-2xl p-6 shadow-md mb-4 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 m-4">
+                <i class="fas fa-crown text-yellow-300 text-3xl drop-shadow-lg"></i>
+            </div>
+            <h2 class="font-bold text-2xl mb-2">Fraction Master Challenge</h2>
+            <p class="text-white text-opacity-90 mb-4">
+                Put all your fraction skills to the test! Complete three challenges to earn your Pizza Master badge.
+            </p>
+            
+            <div class="flex items-center mt-6">
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <h3 class="font-semibold">Timed Challenge</h3>
+                    <p class="text-sm text-white text-opacity-75">Complete all challenges before time runs out!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Challenge Cards -->
+        <div class="space-y-4 mb-6">
+            <div class="challenge-card bg-white p-4 relative">
+                <div class="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-12 bg-red-500 rounded-r-lg"></div>
+                <div class="ml-3">
+                    <h3 class="font-semibold text-lg">Challenge 1</h3>
+                    <p class="text-gray-600 text-sm">Fraction Subtraction</p>
+                    <div class="flex items-center mt-2">
+                        <div class="text-xs px-2 py-1 bg-red-100 text-red-600 rounded-full">Subtraction</div>
+                        <div class="text-xs px-2 py-1 bg-blue-100 text-blue-600 rounded-full ml-2">Visualization</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="challenge-card bg-white p-4 relative">
+                <div class="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-12 bg-blue-500 rounded-r-lg"></div>
+                <div class="ml-3">
+                    <h3 class="font-semibold text-lg">Challenge 2</h3>
+                    <p class="text-gray-600 text-sm">Pizza Division Problem</p>
+                    <div class="flex items-center mt-2">
+                        <div class="text-xs px-2 py-1 bg-yellow-100 text-yellow-600 rounded-full">Division</div>
+                        <div class="text-xs px-2 py-1 bg-green-100 text-green-600 rounded-full ml-2">Equivalence</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="challenge-card bg-white p-4 relative">
+                <div class="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-12 bg-green-500 rounded-r-lg"></div>
+                <div class="ml-3">
+                    <h3 class="font-semibold text-lg">Challenge 3</h3>
+                    <p class="text-gray-600 text-sm">Pizza Size Comparison</p>
+                    <div class="flex items-center mt-2">
+                        <div class="text-xs px-2 py-1 bg-purple-100 text-purple-600 rounded-full">Area</div>
+                        <div class="text-xs px-2 py-1 bg-pink-100 text-pink-600 rounded-full ml-2">Comparison</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tools Available -->
+        <div class="bg-gray-50 rounded-2xl p-4 mb-6">
+            <h3 class="font-semibold text-sm text-gray-700 mb-3">Tools Available:</h3>
+            <div class="flex justify-around">
+                <div class="text-center">
+                    <div class="w-10 h-10 bg-gray-200 rounded-full mx-auto flex items-center justify-center">
+                        <i class="fas fa-calculator text-gray-600"></i>
+                    </div>
+                    <p class="text-xs mt-1">Calculator</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-10 h-10 bg-gray-200 rounded-full mx-auto flex items-center justify-center">
+                        <i class="fas fa-utensils text-gray-600"></i>
+                    </div>
+                    <p class="text-xs mt-1">Knife</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-10 h-10 bg-gray-200 rounded-full mx-auto flex items-center justify-center">
+                        <i class="fas fa-ruler text-gray-600"></i>
+                    </div>
+                    <p class="text-xs mt-1">Ruler</p>
+                </div>
+            </div>
+        </div>
+        
+        <button id="start-challenge" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Start Challenge <i class="fas fa-play-circle ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Challenge Screen -->
+    <div id="challenge-screen" class="px-6 py-4 hidden">
+        <!-- Timer Bar -->
+        <div class="timer-bar mb-4">
+            <div id="timer-fill" class="timer-fill"></div>
+        </div>
+        
+        <!-- Challenge Info -->
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h2 id="challenge-title" class="font-bold text-lg">Challenge 1: Fraction Subtraction</h2>
+                <p id="challenge-subtitle" class="text-sm text-gray-500">What's left after taking a bite?</p>
+            </div>
+            <div class="bg-purple-100 px-3 py-1 rounded-full text-center">
+                <span id="challenge-number" class="text-sm font-medium text-purple-700">1/3</span>
+            </div>
+        </div>
+        
+        <!-- Challenge 1: Fraction Subtraction -->
+        <div id="challenge1" class="challenge-content active">
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+                <p class="text-sm text-gray-700 mb-4">
+                    You have half a pizza and you eat 1/3 of it. How much pizza do you have left?
+                </p>
+                
+                <!-- Pizza Visualization -->
+                <div class="flex justify-center mb-6">
+                    <div class="pizza-plate rounded-full w-48 h-48 flex items-center justify-center relative">
+                        <div class="w-44 h-44 relative">
+                            <!-- Half pizza -->
+                            <div class="absolute inset-0 rounded-full overflow-hidden">
+                                <div class="absolute top-0 left-0 bottom-0 w-1/2 pizza"></div>
+                                <div class="absolute top-0 left-1/2 bottom-0 w-1/2 bg-gray-100"></div>
+                            </div>
+                            
+                            <!-- Bite taken (1/3 of the half) -->
+                            <div class="absolute top-0 left-0 w-[16.67%] bottom-0 bg-white border-r border-dashed border-gray-300"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Answer Options -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/6
+                    </button>
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/3
+                    </button>
+                    <button class="answer-btn correct-answer bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/3 of 1/2 = 1/6<br>
+                        1/2 - 1/6 = 1/3
+                    </button>
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        2/3
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tool Box -->
+            <div class="flex justify-between mb-4">
+                <button class="tool bg-white p-3 rounded-xl shadow-sm flex items-center">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-calculator text-red-500"></i>
+                    </div>
+                    <span class="text-sm font-medium">Calculator</span>
+                </button>
+                <button class="tool bg-white p-3 rounded-xl shadow-sm flex items-center">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-pencil-alt text-blue-500"></i>
+                    </div>
+                    <span class="text-sm font-medium">Sketcher</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Challenge 2: Pizza Division -->
+        <div id="challenge2" class="challenge-content">
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+                <p class="text-sm text-gray-700 mb-4">
+                    You need to share 3 pizzas equally among 8 kids. How much pizza does each kid get?
+                </p>
+                
+                <!-- Pizza Division Visualization -->
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <div class="pizza w-20 h-20 rounded-full"></div>
+                    <div class="pizza w-20 h-20 rounded-full"></div>
+                    <div class="pizza w-20 h-20 rounded-full"></div>
+                    
+                    <div class="w-full text-center mt-4 mb-2">
+                        <span class="text-2xl font-bold text-gray-300">÷</span>
+                    </div>
+                    
+                    <div class="flex flex-wrap justify-center gap-1">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-xs">
+                            <i class="fas fa-child"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Answer Options -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        3/8
+                    </button>
+                    <button class="answer-btn correct-answer bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        3/8 = 0.375 pizza
+                    </button>
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/3
+                    </button>
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        8/3
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tool Box -->
+            <div class="flex justify-between mb-4">
+                <button class="tool bg-white p-3 rounded-xl shadow-sm flex items-center">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-calculator text-red-500"></i>
+                    </div>
+                    <span class="text-sm font-medium">Calculator</span>
+                </button>
+                <button class="tool bg-white p-3 rounded-xl shadow-sm flex items-center">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-utensils text-blue-500"></i>
+                    </div>
+                    <span class="text-sm font-medium">Knife Tool</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Challenge 3: Pizza Size Comparison -->
+        <div id="challenge3" class="challenge-content">
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+                <p class="text-sm text-gray-700 mb-4">
+                    Which gives you more pizza: 1/2 of a 6" pizza, 1/3 of an 8" pizza, or 1/4 of a 10" pizza?
+                </p>
+                
+                <!-- Pizza Size Visualization -->
+                <div class="flex justify-between items-end mb-6">
+                    <div class="text-center">
+                        <div class="pizza-plate rounded-full w-24 h-24 flex items-center justify-center">
+                            <div class="pizza w-20 h-20 rounded-full relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bottom-0 left-1/2 bg-white"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium mt-1">1/2 of 6" pizza</p>
+                        <p class="text-xs text-gray-500">Area: 14.1 sq in</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="pizza-plate rounded-full w-32 h-32 flex items-center justify-center">
+                            <div class="pizza w-28 h-28 rounded-full relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bottom-0 left-1/3 bg-white"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium mt-1">1/3 of 8" pizza</p>
+                        <p class="text-xs text-gray-500">Area: 16.8 sq in</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="pizza-plate rounded-full w-40 h-40 flex items-center justify-center">
+                            <div class="pizza w-36 h-36 rounded-full relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bottom-0 left-1/4 bg-white"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium mt-1">1/4 of 10" pizza</p>
+                        <p class="text-xs text-gray-500">Area: 19.6 sq in</p>
+                    </div>
+                </div>
+                
+                <!-- Answer Options -->
+                <div class="grid grid-cols-1 gap-3">
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/2 of a 6" pizza
+                    </button>
+                    <button class="answer-btn bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/3 of an 8" pizza
+                    </button>
+                    <button class="answer-btn correct-answer bg-gray-100 text-gray-700 py-3 px-4 rounded-xl text-center font-medium">
+                        1/4 of a 10" pizza (19.6 sq in)
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tool Box -->
+            <div class="flex justify-between mb-4">
+                <button class="tool bg-white p-3 rounded-xl shadow-sm flex items-center">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-calculator text-red-500"></i>
+                    </div>
+                    <span class="text-sm font-medium">Calculator</span>
+                </button>
+                <button class="tool bg-white p-3 rounded-xl shadow-sm flex items-center">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-ruler text-blue-500"></i>
+                    </div>
+                    <span class="text-sm font-medium">Ruler</span>
+                </button>
+            </div>
+        </div>
+        
+        <button id="submit-answer" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Submit Answer <i class="fas fa-check ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-6 shadow-sm mb-4">
+            <div class="text-center mb-5">
+                <div class="w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mx-auto flex items-center justify-center mb-3 pulse">
+                    <i class="fas fa-crown text-white text-4xl"></i>
+                </div>
+                <h2 class="font-bold text-2xl">Congratulations!</h2>
+                <p class="text-gray-600 mt-2">
+                    You've mastered all fraction challenges and earned the Pizza Master badge!
+                </p>
+            </div>
+
+            <!-- Score Summary -->
+            <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="text-sm font-medium">Challenges completed:</div>
+                    <div class="text-sm font-bold">3/3</div>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <div class="text-sm font-medium">Time taken:</div>
+                    <div class="text-sm font-bold">1:45</div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="text-sm font-medium">Accuracy:</div>
+                    <div class="text-sm font-bold">100%</div>
+                </div>
+            </div>
+
+            <!-- Badges Earned -->
+            <h3 class="font-semibold text-lg mb-3">Badges Earned:</h3>
+            <div class="flex justify-between mb-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-minus-circle text-red-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs mt-2">Subtraction<br>Master</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-divide text-blue-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs mt-2">Division<br>Master</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-greater-than text-green-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs mt-2">Comparison<br>Master</p>
+                </div>
+            </div>
+
+            <!-- XP and Stars -->
+            <div class="flex justify-between items-center">
+                <div class="text-center">
+                    <div class="rounded-full bg-yellow-100 w-14 h-14 flex items-center justify-center mx-auto">
+                        <i class="fas fa-star text-yellow-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs mt-2 font-medium">5 Stars</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-purple-100 w-14 h-14 flex items-center justify-center mx-auto">
+                        <i class="fas fa-trophy text-purple-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs mt-2 font-medium">Master Level</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-green-100 w-14 h-14 flex items-center justify-center mx-auto">
+                        <i class="fas fa-bolt text-green-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs mt-2 font-medium">+200 XP</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex space-x-3">
+            <a href="home.html" class="bg-gray-200 py-3 px-6 rounded-full w-1/2 text-center font-semibold text-gray-700">
+                Go Home
+            </a>
+            <a href="result.html" class="btn-primary text-white py-3 px-6 rounded-full w-1/2 text-center font-semibold">
+                View Certificate <i class="fas fa-chevron-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Start Challenge Button
+        document.getElementById('start-challenge').addEventListener('click', function() {
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('challenge-screen').classList.remove('hidden');
+            
+            // Start the timer
+            startTimer();
+        });
+
+        // Timer functionality
+        let timerInterval;
+        let timeLeft = 120; // 2 minutes
+        
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                // Update timer fill
+                const percentage = (timeLeft / 120) * 100;
+                document.getElementById('timer-fill').style.width = `${percentage}%`;
+                
+                // End game if time runs out
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    // Could show a time's up screen, but for the prototype we'll just go to results
+                    showResults();
+                }
+            }, 1000);
+        }
+        
+        // Challenge and Answer handling
+        let currentChallenge = 1;
+        let correctAnswers = 0;
+        
+        // Submit Answer Button
+        document.getElementById('submit-answer').addEventListener('click', function() {
+            // Check if the correct answer was selected
+            const selectedAnswer = document.querySelector('.answer-btn.selected');
+            
+            if (selectedAnswer && selectedAnswer.classList.contains('correct-answer')) {
+                correctAnswers++;
+            }
+            
+            // Move to next challenge or results
+            if (currentChallenge < 3) {
+                currentChallenge++;
+                updateChallengeScreen();
+            } else {
+                // Completed all challenges
+                showResults();
+            }
+        });
+        
+        // Update challenge screen
+        function updateChallengeScreen() {
+            // Hide all challenges
+            document.querySelectorAll('.challenge-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show current challenge
+            document.getElementById(`challenge${currentChallenge}`).classList.add('active');
+            
+            // Update challenge number
+            document.getElementById('challenge-number').textContent = `${currentChallenge}/3`;
+            
+            // Update titles
+            if (currentChallenge === 2) {
+                document.getElementById('challenge-title').textContent = 'Challenge 2: Pizza Division';
+                document.getElementById('challenge-subtitle').textContent = 'Share pizzas equally among friends';
+            } else if (currentChallenge === 3) {
+                document.getElementById('challenge-title').textContent = 'Challenge 3: Pizza Size Comparison';
+                document.getElementById('challenge-subtitle').textContent = 'Which fraction gives the most pizza?';
+            }
+            
+            // Reset any selections
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.classList.remove('selected', 'ring-2', 'ring-orange-500');
+            });
+        }
+        
+        // Show results screen
+        function showResults() {
+            clearInterval(timerInterval);
+            document.getElementById('challenge-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+        }
+        
+        // Answer selection
+        document.querySelectorAll('.answer-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Deselect all answers
+                document.querySelectorAll('.answer-btn').forEach(b => {
+                    b.classList.remove('selected', 'ring-2', 'ring-orange-500');
+                });
+                
+                // Select clicked answer
+                this.classList.add('selected', 'ring-2', 'ring-orange-500');
+            });
+        });
+        
+        // Tool functionality (for visual purposes only in prototype)
+        document.querySelectorAll('.tool').forEach(tool => {
+            tool.addEventListener('click', function() {
+                alert('This tool would open in the full app!');
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex'Study - Level 2: Fraction Addition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F9F9F9;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .pizza-plate {
+            background: #FFF9F5;
+            border: 2px solid #F0E0D0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .pizza-half {
+            background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=700');
+            background-size: cover;
+            background-position: center;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+        .pizza-third {
+            background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=700');
+            background-size: cover;
+            background-position: center;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+        .pizza-target {
+            background: #F5F5F5;
+            border: 2px dashed #E0E0E0;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B, #FF9B6B);
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+        .feedback-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+        .feedback-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #E0E0E0;
+            margin: 0 4px;
+        }
+        .dot.active {
+            background-color: #FF6B6B;
+        }
+        .draggable {
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.1s ease;
+        }
+        .draggable:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+        .pizza-slice {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <a href="home.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-arrow-left text-gray-500"></i>
+        </a>
+        <h1 class="text-lg font-bold">Level 2: Fraction Addition</h1>
+        <div class="w-10 h-10"></div> <!-- Spacer for centering the title -->
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-dots">
+        <div class="dot active"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- Step 1: Introduction -->
+    <div id="step1" class="px-6 py-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="flex mb-3">
+                <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-plus text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg">Adding Fractions</h2>
+                    <p class="text-gray-500 text-sm">Combining pizza slices</p>
+                </div>
+            </div>
+            <p class="mb-4 text-sm text-gray-700">
+                To add fractions, we need to make sure all pieces are the same size. 
+                Let's learn how to add <span class="font-bold text-orange-500">1/2</span> and <span class="font-bold text-orange-500">1/3</span> of a pizza.
+            </p>
+            <div class="flex items-center justify-center gap-4 mt-6 mb-4">
+                <div class="relative">
+                    <div class="pizza-half w-28 h-28 rounded-full overflow-hidden">
+                        <div class="absolute top-0 right-0 bottom-0 left-1/2 bg-white"></div>
+                    </div>
+                    <p class="text-center mt-2 font-medium text-sm">1/2</p>
+                </div>
+                <div class="text-2xl text-orange-500">+</div>
+                <div class="relative">
+                    <div class="pizza-third w-28 h-28 rounded-full overflow-hidden">
+                        <div class="absolute top-0 right-0 bottom-0 left-1/3 bg-white"></div>
+                    </div>
+                    <p class="text-center mt-2 font-medium text-sm">1/3</p>
+                </div>
+                <div class="text-2xl text-orange-500">=</div>
+                <div class="relative">
+                    <div class="w-28 h-28 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center">
+                        <span class="text-xl font-bold text-gray-400">?</span>
+                    </div>
+                    <p class="text-center mt-2 font-medium text-sm">?/?</p>
+                </div>
+            </div>
+            <p class="text-center text-sm text-gray-700 mt-4">
+                We need to find a common size that works for both types of slices!
+            </p>
+        </div>
+        <button id="nextToStep2" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Let's Try It! <i class="fas fa-chevron-right ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 2: Finding Common Denominator -->
+    <div id="step2" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <h2 class="font-bold text-lg mb-3">Find the Common Denominator</h2>
+            <p class="text-sm text-gray-700 mb-4">
+                For 1/2 and 1/3, we need to find a number that both 2 and 3 can divide into evenly.
+            </p>
+            
+            <!-- Interactive Number Line -->
+            <div class="bg-gray-100 p-4 rounded-xl">
+                <div class="flex justify-between mb-2">
+                    <span class="text-xs font-medium">Possible common denominators:</span>
+                    <span class="text-xs text-orange-500 font-medium">Find the smallest!</span>
+                </div>
+                <div class="grid grid-cols-6 gap-2 mb-3">
+                    <button class="number-btn bg-white rounded-lg py-2 text-center text-gray-600 shadow-sm">2</button>
+                    <button class="number-btn bg-white rounded-lg py-2 text-center text-gray-600 shadow-sm">3</button>
+                    <button class="number-btn bg-white rounded-lg py-2 text-center text-gray-600 shadow-sm">4</button>
+                    <button class="number-btn bg-white rounded-lg py-2 text-center text-gray-600 shadow-sm">5</button>
+                    <button class="number-btn bg-white rounded-lg py-2 text-center text-gray-600 shadow-sm">6</button>
+                    <button class="number-btn bg-white rounded-lg py-2 text-center text-gray-600 shadow-sm">12</button>
+                </div>
+                <div class="text-sm font-medium text-gray-500 mb-1">Check if it works:</div>
+                <div class="flex justify-between items-center mb-2">
+                    <div>
+                        <span class="text-sm">Does 2 divide <span id="selected-denominator">?</span> evenly?</span>
+                        <span id="check-2" class="ml-2 text-gray-400"><i class="fas fa-circle"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-sm">Does 3 divide <span id="selected-denominator2">?</span> evenly?</span>
+                        <span id="check-3" class="ml-2 text-gray-400"><i class="fas fa-circle"></i></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visual Explanation -->
+            <div class="mt-6">
+                <h3 class="font-medium text-sm mb-2">Converting to the same denominator:</h3>
+                <div class="flex justify-between items-center">
+                    <div class="text-center">
+                        <div id="half-visual" class="w-20 h-20 relative mx-auto">
+                            <div class="absolute inset-0 rounded-full border-2 border-gray-200 bg-gray-50"></div>
+                            <div class="absolute inset-0 rounded-full overflow-hidden">
+                                <div class="absolute top-0 right-0 bottom-0 left-1/2 bg-gray-200"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium mt-2">1/2 = <span id="half-conversion">?/6</span></p>
+                    </div>
+                    <div class="text-center">
+                        <div id="third-visual" class="w-20 h-20 relative mx-auto">
+                            <div class="absolute inset-0 rounded-full border-2 border-gray-200 bg-gray-50"></div>
+                            <div class="absolute inset-0 rounded-full overflow-hidden">
+                                <div class="absolute top-0 right-0 bottom-0 left-1/3 bg-gray-200"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium mt-2">1/3 = <span id="third-conversion">?/6</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="feedback-denominator" class="feedback-container bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center">
+                <div id="success-denominator" class="hidden">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                        <i class="fas fa-check text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-green-500">Correct!</h3>
+                    <p class="text-sm text-gray-700 my-3">
+                        6 is the least common multiple (LCM) of 2 and 3!<br>
+                        1/2 = 3/6 and 1/3 = 2/6
+                    </p>
+                </div>
+                <div id="error-denominator" class="hidden">
+                    <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                        <i class="fas fa-times text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-red-500">Try Again</h3>
+                    <p class="text-sm text-gray-700 my-3">
+                        Find the smallest number that both 2 and 3 can divide into evenly.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <button id="checkDenominator" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Check Answer <i class="fas fa-check ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 3: Add the Fractions -->
+    <div id="step3" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <h2 class="font-bold text-lg mb-3">Now Let's Add the Fractions!</h2>
+            <p class="text-sm text-gray-700 mb-6">
+                Drag the pizza slices to the plate to see how 1/2 and 1/3 combine.
+            </p>
+            
+            <!-- Interactive Pizza Addition Area -->
+            <div class="flex flex-col items-center">
+                <!-- Source Pizzas -->
+                <div class="flex justify-around w-full mb-8">
+                    <div class="text-center">
+                        <div id="half-pizza" class="draggable pizza-half w-28 h-28 rounded-full overflow-hidden relative">
+                            <div class="absolute top-0 right-0 bottom-0 left-1/2 bg-white"></div>
+                        </div>
+                        <p class="text-sm font-medium mt-2">1/2 = 3/6</p>
+                    </div>
+                    <div class="text-center">
+                        <div id="third-pizza" class="draggable pizza-third w-28 h-28 rounded-full overflow-hidden relative">
+                            <div class="absolute top-0 right-0 bottom-0 left-1/3 bg-white"></div>
+                        </div>
+                        <p class="text-sm font-medium mt-2">1/3 = 2/6</p>
+                    </div>
+                </div>
+                
+                <!-- Target Plate -->
+                <div class="mb-4">
+                    <div class="pizza-plate rounded-full w-64 h-64 mx-auto flex items-center justify-center">
+                        <div id="target-pizza" class="w-56 h-56 rounded-full relative">
+                            <!-- Pizza will be built here -->
+                            <div class="absolute inset-0 rounded-full overflow-hidden bg-gray-50 border-2 border-dashed border-gray-200">
+                                <!-- Six slice segments -->
+                                <div id="slice1" class="absolute w-1/2 h-1/2 top-0 left-1/4 -mt-[50%] origin-bottom" style="transform: rotate(0deg) translateY(100%);">
+                                    <div class="w-full h-full bg-gray-100 rounded-t-full"></div>
+                                </div>
+                                <div id="slice2" class="absolute w-1/2 h-1/2 top-0 left-1/4 -mt-[50%] origin-bottom" style="transform: rotate(60deg) translateY(100%);">
+                                    <div class="w-full h-full bg-gray-100 rounded-t-full"></div>
+                                </div>
+                                <div id="slice3" class="absolute w-1/2 h-1/2 top-0 left-1/4 -mt-[50%] origin-bottom" style="transform: rotate(120deg) translateY(100%);">
+                                    <div class="w-full h-full bg-gray-100 rounded-t-full"></div>
+                                </div>
+                                <div id="slice4" class="absolute w-1/2 h-1/2 top-0 left-1/4 -mt-[50%] origin-bottom" style="transform: rotate(180deg) translateY(100%);">
+                                    <div class="w-full h-full bg-gray-100 rounded-t-full"></div>
+                                </div>
+                                <div id="slice5" class="absolute w-1/2 h-1/2 top-0 left-1/4 -mt-[50%] origin-bottom" style="transform: rotate(240deg) translateY(100%);">
+                                    <div class="w-full h-full bg-gray-100 rounded-t-full"></div>
+                                </div>
+                                <div id="slice6" class="absolute w-1/2 h-1/2 top-0 left-1/4 -mt-[50%] origin-bottom" style="transform: rotate(300deg) translateY(100%);">
+                                    <div class="w-full h-full bg-gray-100 rounded-t-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <span class="text-lg font-bold text-orange-500">3/6 + 2/6 = <span id="result-fraction">?/6</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="feedback-addition" class="feedback-container bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center">
+                <div id="success-addition" class="hidden">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                        <i class="fas fa-check text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-green-500">Perfect!</h3>
+                    <p class="text-sm text-gray-700 my-3">
+                        1/2 + 1/3 = 3/6 + 2/6 = 5/6<br>
+                        We can add fractions when they have the same denominator!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <button id="completeLevel" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Complete <i class="fas fa-check ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 4: Completion & Explanation -->
+    <div id="step4" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center mb-5">
+                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                    <i class="fas fa-trophy text-3xl"></i>
+                </div>
+                <h2 class="font-bold text-xl">Great Job!</h2>
+                <p class="text-sm text-gray-700 mt-2">
+                    You've learned how to add fractions with different denominators!
+                </p>
+            </div>
+
+            <div class="p-4 bg-orange-50 rounded-xl mb-4">
+                <h3 class="font-bold text-md text-orange-700 mb-2">What you learned:</h3>
+                <ul class="text-sm text-gray-700 space-y-2">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>To add fractions, they need the same <b>denominator</b></span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>Find the <b>least common multiple (LCM)</b> of the denominators</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>Convert each fraction to an <b>equivalent fraction</b> with the common denominator</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>Add the <b>numerators</b> and keep the same denominator</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <div class="text-center">
+                    <div class="rounded-full bg-yellow-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-star text-yellow-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">5 Stars</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-blue-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-check text-blue-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">2/4 Completed</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-green-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-bolt text-green-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">+75 XP</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex space-x-3">
+            <a href="home.html" class="bg-gray-200 py-3 px-6 rounded-full w-1/2 text-center font-semibold text-gray-700">
+                Go Home
+            </a>
+            <a href="lesson-level3.html" class="btn-primary text-white py-3 px-6 rounded-full w-1/2 text-center font-semibold">
+                Next Level <i class="fas fa-chevron-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between steps
+        document.getElementById('nextToStep2').addEventListener('click', function() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        });
+
+        // Finding common denominator interaction
+        let selectedDenominator = null;
+        
+        document.querySelectorAll('.number-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Deselect all buttons
+                document.querySelectorAll('.number-btn').forEach(b => {
+                    b.classList.remove('bg-orange-500', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                
+                // Select clicked button
+                this.classList.remove('bg-white', 'text-gray-600');
+                this.classList.add('bg-orange-500', 'text-white');
+                
+                // Update selected denominator
+                selectedDenominator = parseInt(this.textContent);
+                document.getElementById('selected-denominator').textContent = selectedDenominator;
+                document.getElementById('selected-denominator2').textContent = selectedDenominator;
+                
+                // Check if denominator is divisible by 2 and 3
+                const isDivisibleBy2 = selectedDenominator % 2 === 0;
+                const isDivisibleBy3 = selectedDenominator % 3 === 0;
+                
+                // Update check indicators
+                document.getElementById('check-2').className = isDivisibleBy2 ? 'ml-2 text-green-500' : 'ml-2 text-red-500';
+                document.getElementById('check-2').innerHTML = isDivisibleBy2 ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>';
+                
+                document.getElementById('check-3').className = isDivisibleBy3 ? 'ml-2 text-green-500' : 'ml-2 text-red-500';
+                document.getElementById('check-3').innerHTML = isDivisibleBy3 ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>';
+                
+                // Update conversion text
+                if (isDivisibleBy2) {
+                    const halfNumerator = selectedDenominator / 2;
+                    document.getElementById('half-conversion').textContent = `${halfNumerator}/${selectedDenominator}`;
+                } else {
+                    document.getElementById('half-conversion').textContent = `?/${selectedDenominator}`;
+                }
+                
+                if (isDivisibleBy3) {
+                    const thirdNumerator = selectedDenominator / 3;
+                    document.getElementById('third-conversion').textContent = `${thirdNumerator}/${selectedDenominator}`;
+                } else {
+                    document.getElementById('third-conversion').textContent = `?/${selectedDenominator}`;
+                }
+                
+                // Update visuals
+                if (selectedDenominator === 6) {
+                    updatePizzaVisuals(6);
+                }
+            });
+        });
+        
+        function updatePizzaVisuals(denominator) {
+            if (denominator === 6) {
+                // Update half visual to show 3/6
+                const halfVisual = document.getElementById('half-visual');
+                halfVisual.innerHTML = `
+                    <div class="absolute inset-0 rounded-full border-2 border-gray-200 bg-gray-50"></div>
+                    <div class="absolute inset-0 flex flex-wrap overflow-hidden rounded-full">
+                        <div class="w-1/3 h-1/2 bg-orange-100 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-orange-100 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-orange-100 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                    </div>
+                `;
+                
+                // Update third visual to show 2/6
+                const thirdVisual = document.getElementById('third-visual');
+                thirdVisual.innerHTML = `
+                    <div class="absolute inset-0 rounded-full border-2 border-gray-200 bg-gray-50"></div>
+                    <div class="absolute inset-0 flex flex-wrap overflow-hidden rounded-full">
+                        <div class="w-1/3 h-1/2 bg-orange-200 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-orange-200 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                        <div class="w-1/3 h-1/2 bg-gray-50 border border-white"></div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Check denominator button
+        document.getElementById('checkDenominator').addEventListener('click', function() {
+            const feedbackContainer = document.getElementById('feedback-denominator');
+            feedbackContainer.classList.add('feedback-visible');
+            
+            if (selectedDenominator === 6) {
+                // Show success feedback
+                document.getElementById('success-denominator').classList.remove('hidden');
+                document.getElementById('error-denominator').classList.add('hidden');
+                
+                // Enable continue button
+                this.textContent = 'Continue';
+                this.addEventListener('click', function() {
+                    document.getElementById('step2').classList.add('hidden');
+                    document.getElementById('step3').classList.remove('hidden');
+                }, { once: true });
+            } else {
+                // Show error feedback
+                document.getElementById('success-denominator').classList.add('hidden');
+                document.getElementById('error-denominator').classList.remove('hidden');
+            }
+        });
+        
+        // Drag and drop interaction for adding fractions
+        let halfDragged = false;
+        let thirdDragged = false;
+        
+        // Simulate drag and drop with click for simplicity
+        document.getElementById('half-pizza').addEventListener('click', function() {
+            // Visually move the half pizza to the target
+            this.style.opacity = '0.5';
+            
+            // Update the target pizza slices (3/6)
+            document.getElementById('slice1').querySelector('div').style.backgroundColor = '#FDBA74';
+            document.getElementById('slice2').querySelector('div').style.backgroundColor = '#FDBA74';
+            document.getElementById('slice3').querySelector('div').style.backgroundColor = '#FDBA74';
+            
+            halfDragged = true;
+            checkCompletion();
+        });
+        
+        document.getElementById('third-pizza').addEventListener('click', function() {
+            // Visually move the third pizza to the target
+            this.style.opacity = '0.5';
+            
+            // Update the target pizza slices (2/6)
+            document.getElementById('slice4').querySelector('div').style.backgroundColor = '#FED7AA';
+            document.getElementById('slice5').querySelector('div').style.backgroundColor = '#FED7AA';
+            
+            thirdDragged = true;
+            checkCompletion();
+        });
+        
+        function checkCompletion() {
+            if (halfDragged && thirdDragged) {
+                // Update result text
+                document.getElementById('result-fraction').textContent = '5/6';
+                
+                // Show success feedback
+                const feedbackContainer = document.getElementById('feedback-addition');
+                feedbackContainer.classList.add('feedback-visible');
+                document.getElementById('success-addition').classList.remove('hidden');
+                
+                // Update complete button
+                document.getElementById('completeLevel').textContent = 'Continue';
+                document.getElementById('completeLevel').addEventListener('click', function() {
+                    document.getElementById('step3').classList.add('hidden');
+                    document.getElementById('step4').classList.remove('hidden');
+                }, { once: true });
+            }
+        }
+        
+        // Complete level button (initially disabled until both fractions are added)
+        document.getElementById('completeLevel').addEventListener('click', function() {
+            if (!halfDragged || !thirdDragged) {
+                alert('Please drag both pizza pieces to the plate first!');
+            }
+        });
+    </script>
+</body>
+</html> 

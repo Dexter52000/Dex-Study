@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex'Study - Level 4: Pizza Party Problem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F9F9F9;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .pizza-plate {
+            background: #FFF9F5;
+            border: 2px solid #F0E0D0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .pizza {
+            background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=700');
+            background-size: cover;
+            background-position: center;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B, #FF9B6B);
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+        .feedback-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+        .feedback-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #E0E0E0;
+            margin: 0 4px;
+        }
+        .dot.active {
+            background-color: #FF6B6B;
+        }
+        .character {
+            transition: all 0.2s ease;
+        }
+        .character.has-pizza {
+            transform: translateY(-8px);
+        }
+        .character-plate {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .character-plate.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .draggable {
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.1s ease;
+        }
+        .draggable:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+        .pizza-slice {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <a href="home.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-arrow-left text-gray-500"></i>
+        </a>
+        <h1 class="text-lg font-bold">Level 4: Pizza Party</h1>
+        <div class="w-10 h-10"></div> <!-- Spacer for centering the title -->
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-dots">
+        <div class="dot active"></div>
+        <div class="dot active"></div>
+        <div class="dot active"></div>
+        <div class="dot active"></div>
+    </div>
+
+    <!-- Step 1: Introduction -->
+    <div id="step1" class="px-6 py-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="flex mb-3">
+                <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-pizza-slice text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg">Pizza Party Problem</h2>
+                    <p class="text-gray-500 text-sm">Real-world fraction problem</p>
+                </div>
+            </div>
+            <p class="mb-4 text-sm text-gray-700">
+                Let's solve a real-world problem using fractions! In this lesson, you'll help distribute pizzas at a party.
+            </p>
+            
+            <div class="bg-orange-50 rounded-xl p-4 mb-4">
+                <h3 class="font-semibold text-orange-800 mb-2">The Pizza Party Problem:</h3>
+                <p class="text-sm text-gray-700">
+                    You have <span class="font-bold">5 pizzas</span> to share equally among <span class="font-bold">3 friends</span>. 
+                </p>
+                <ul class="text-sm text-gray-700 mt-2 space-y-1">
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-orange-500 text-[6px] mt-1.5 mr-2"></i>
+                        <span>Give 1 whole pizza to each friend</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-orange-500 text-[6px] mt-1.5 mr-2"></i>
+                        <span>Cut the remaining pizzas into equal parts</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-orange-500 text-[6px] mt-1.5 mr-2"></i>
+                        <span>How much pizza does each friend get in total?</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Visual representation of problem -->
+            <div class="flex justify-between items-center mt-6">
+                <div class="text-center">
+                    <div class="flex space-x-1">
+                        <div class="pizza w-12 h-12 rounded-full"></div>
+                        <div class="pizza w-12 h-12 rounded-full"></div>
+                        <div class="pizza w-12 h-12 rounded-full"></div>
+                    </div>
+                    <div class="flex space-x-1 mt-1">
+                        <div class="pizza w-12 h-12 rounded-full"></div>
+                        <div class="pizza w-12 h-12 rounded-full"></div>
+                    </div>
+                    <p class="text-xs font-medium mt-2">5 Pizzas</p>
+                </div>
+                <div class="text-center text-2xl font-bold text-gray-300">÷</div>
+                <div class="text-center">
+                    <div class="flex space-x-1">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-700">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-700">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-700">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs font-medium mt-2">3 Friends</p>
+                </div>
+                <div class="text-center text-2xl font-bold text-gray-300">=</div>
+                <div class="text-center">
+                    <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center">
+                        <span class="text-lg font-bold text-gray-400">?</span>
+                    </div>
+                    <p class="text-xs font-medium mt-2">Each gets?</p>
+                </div>
+            </div>
+        </div>
+        <button id="nextToStep2" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold">
+            Let's Solve It! <i class="fas fa-chevron-right ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 2: Distribute Whole Pizzas -->
+    <div id="step2" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <h2 class="font-bold text-lg mb-3">Step 1: Give Each Friend 1 Whole Pizza</h2>
+            <p class="text-sm text-gray-700 mb-4">
+                First, let's give one whole pizza to each of the three friends.
+            </p>
+            
+            <!-- Interactive Pizza Distribution Area -->
+            <div class="relative">
+                <!-- Pizza Source -->
+                <div class="flex justify-center mb-6">
+                    <div id="pizza-source" class="flex space-x-2">
+                        <div id="pizza1" class="draggable pizza w-16 h-16 rounded-full relative">
+                            <span class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-white rounded-full text-xs font-bold text-orange-500 border border-orange-200">1</span>
+                        </div>
+                        <div id="pizza2" class="draggable pizza w-16 h-16 rounded-full relative">
+                            <span class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-white rounded-full text-xs font-bold text-orange-500 border border-orange-200">2</span>
+                        </div>
+                        <div id="pizza3" class="draggable pizza w-16 h-16 rounded-full relative">
+                            <span class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-white rounded-full text-xs font-bold text-orange-500 border border-orange-200">3</span>
+                        </div>
+                        <div id="pizza4" class="draggable pizza w-16 h-16 rounded-full relative">
+                            <span class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-white rounded-full text-xs font-bold text-orange-500 border border-orange-200">4</span>
+                        </div>
+                        <div id="pizza5" class="draggable pizza w-16 h-16 rounded-full relative">
+                            <span class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-white rounded-full text-xs font-bold text-orange-500 border border-orange-200">5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Friends Targets -->
+                <div class="flex justify-between mt-8">
+                    <div class="text-center">
+                        <div id="friend1" class="character w-16 h-16 bg-blue-100 rounded-full mx-auto flex items-center justify-center text-blue-700 relative">
+                            <i class="fas fa-user text-lg"></i>
+                            <div id="plate1" class="character-plate absolute -bottom-10 w-16 h-3 bg-gray-200 rounded-full"></div>
+                        </div>
+                        <p class="text-xs font-medium mt-8">Friend 1</p>
+                    </div>
+                    <div class="text-center">
+                        <div id="friend2" class="character w-16 h-16 bg-purple-100 rounded-full mx-auto flex items-center justify-center text-purple-700 relative">
+                            <i class="fas fa-user text-lg"></i>
+                            <div id="plate2" class="character-plate absolute -bottom-10 w-16 h-3 bg-gray-200 rounded-full"></div>
+                        </div>
+                        <p class="text-xs font-medium mt-8">Friend 2</p>
+                    </div>
+                    <div class="text-center">
+                        <div id="friend3" class="character w-16 h-16 bg-green-100 rounded-full mx-auto flex items-center justify-center text-green-700 relative">
+                            <i class="fas fa-user text-lg"></i>
+                            <div id="plate3" class="character-plate absolute -bottom-10 w-16 h-3 bg-gray-200 rounded-full"></div>
+                        </div>
+                        <p class="text-xs font-medium mt-8">Friend 3</p>
+                    </div>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="mt-8 text-center text-sm text-gray-500">
+                    <p>Tap on a pizza, then tap on a friend to serve them</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="step1-feedback" class="feedback-container bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                    <i class="fas fa-check text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg text-green-500">Great!</h3>
+                <p class="text-sm text-gray-700 my-3">
+                    You gave 1 whole pizza to each friend. Now we have <span class="font-medium">2 pizzas left</span> to share equally.
+                </p>
+            </div>
+        </div>
+
+        <button id="continueToStep3" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold opacity-50 pointer-events-none">
+            Continue <i class="fas fa-chevron-right ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 3: Distribute Remaining Pizzas -->
+    <div id="step3" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <h2 class="font-bold text-lg mb-3">Step 2: Share the Remaining Pizzas</h2>
+            <p class="text-sm text-gray-700 mb-4">
+                We have 2 pizzas left to share equally among 3 friends. Let's cut each pizza into 3 equal slices.
+            </p>
+            
+            <!-- Cut Pizzas Visualization -->
+            <div class="flex justify-center space-x-4 mb-8">
+                <div class="text-center">
+                    <div class="pizza-plate w-28 h-28 rounded-full flex items-center justify-center">
+                        <div id="pizza4-cut" class="w-24 h-24 relative">
+                            <!-- Pizza slices will appear here -->
+                            <div class="absolute inset-0 flex flex-wrap">
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-tl-full transform scale-110 origin-bottom-right"></div>
+                                </div>
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-tr-full transform scale-110 origin-bottom-left"></div>
+                                </div>
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-bl-full transform scale-110 origin-top-right"></div>
+                                </div>
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-br-full transform scale-110 origin-top-left"></div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <button id="cut-pizza4" class="bg-orange-100 text-orange-700 p-1.5 rounded-full text-xs font-medium">
+                                    Cut into 3
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs font-medium mt-2">Pizza 4</p>
+                </div>
+                <div class="text-center">
+                    <div class="pizza-plate w-28 h-28 rounded-full flex items-center justify-center">
+                        <div id="pizza5-cut" class="w-24 h-24 relative">
+                            <!-- Pizza slices will appear here -->
+                            <div class="absolute inset-0 flex flex-wrap">
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-tl-full transform scale-110 origin-bottom-right"></div>
+                                </div>
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-tr-full transform scale-110 origin-bottom-left"></div>
+                                </div>
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-bl-full transform scale-110 origin-top-right"></div>
+                                </div>
+                                <div class="w-1/2 h-1/2 flex items-center justify-center">
+                                    <div class="pizza w-10 h-10 rounded-br-full transform scale-110 origin-top-left"></div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <button id="cut-pizza5" class="bg-orange-100 text-orange-700 p-1.5 rounded-full text-xs font-medium">
+                                    Cut into 3
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs font-medium mt-2">Pizza 5</p>
+                </div>
+            </div>
+            
+            <!-- Distribute Slices Visualization -->
+            <div id="slices-distribution" class="hidden">
+                <h3 class="font-medium text-sm mb-3">Distribute the 6 slices (2/3 per friend)</h3>
+                <div class="flex justify-between">
+                    <div class="text-center">
+                        <div class="pizza-plate w-20 h-20 rounded-full flex items-center justify-center">
+                            <div class="w-16 h-16 relative pizza">
+                                <!-- Friend 1's pizza -->
+                                <div class="absolute top-0 left-0 bottom-0 right-1/3 border-r-2 border-white"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium mt-1">Friend 1</p>
+                        <p class="text-xs text-orange-500 font-medium">+2/3</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="pizza-plate w-20 h-20 rounded-full flex items-center justify-center">
+                            <div class="w-16 h-16 relative pizza">
+                                <!-- Friend 2's pizza -->
+                                <div class="absolute top-0 left-0 bottom-0 right-1/3 border-r-2 border-white"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium mt-1">Friend 2</p>
+                        <p class="text-xs text-orange-500 font-medium">+2/3</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="pizza-plate w-20 h-20 rounded-full flex items-center justify-center">
+                            <div class="w-16 h-16 relative pizza">
+                                <!-- Friend 3's pizza -->
+                                <div class="absolute top-0 left-0 bottom-0 right-1/3 border-r-2 border-white"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium mt-1">Friend 3</p>
+                        <p class="text-xs text-orange-500 font-medium">+2/3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step2-feedback" class="feedback-container bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                    <i class="fas fa-check text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg text-green-500">Perfect!</h3>
+                <p class="text-sm text-gray-700 my-3">
+                    Now each friend has 1 whole pizza plus 2/3 of a pizza.
+                </p>
+                <p class="text-sm font-medium text-orange-500 my-3">
+                    1 + 2/3 = 5/3 pizzas per friend
+                </p>
+            </div>
+        </div>
+
+        <button id="finalizeLevel" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold opacity-50 pointer-events-none">
+            Calculate Total <i class="fas fa-chevron-right ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Step 4: Solution & Explanation -->
+    <div id="step4" class="px-6 py-4 hidden">
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-4">
+            <div class="text-center mb-4">
+                <div class="w-20 h-20 bg-orange-100 text-orange-500 rounded-full mx-auto flex items-center justify-center mb-3">
+                    <i class="fas fa-equals text-3xl"></i>
+                </div>
+                <h2 class="font-bold text-xl">Solution</h2>
+                <p class="text-sm text-gray-700 mt-2">
+                    Let's calculate the total amount each friend gets:
+                </p>
+            </div>
+
+            <!-- Mathematical Solution -->
+            <div class="p-4 bg-gray-50 rounded-xl mb-5">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm font-medium">Step 1: Give each friend 1 whole pizza</div>
+                    <div class="text-sm font-medium text-orange-500">1</div>
+                </div>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm font-medium">Step 2: Share remaining 2 pizzas</div>
+                    <div class="text-sm font-medium text-orange-500">2/3</div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="text-sm font-medium">Total per friend</div>
+                    <div class="text-lg font-bold text-orange-500">1 + 2/3 = 5/3</div>
+                </div>
+            </div>
+            
+            <!-- Alternative Calculation -->
+            <div class="p-4 bg-orange-50 rounded-xl mb-4">
+                <h3 class="font-bold text-md text-orange-700 mb-2">Another way to solve it:</h3>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm">Total pizzas:</div>
+                    <div class="text-sm font-medium">5</div>
+                </div>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm">Number of friends:</div>
+                    <div class="text-sm font-medium">3</div>
+                </div>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm">Division:</div>
+                    <div class="text-sm font-medium">5 ÷ 3 = 5/3</div>
+                </div>
+                <div class="text-sm text-orange-700 font-medium mt-2">
+                    So each friend gets 5/3 or 1⅔ pizzas!
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <div class="text-center">
+                    <div class="rounded-full bg-yellow-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-star text-yellow-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">5 Stars</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-blue-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-check text-blue-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">4/4 Completed</p>
+                </div>
+                <div class="text-center">
+                    <div class="rounded-full bg-green-100 w-12 h-12 flex items-center justify-center mx-auto">
+                        <i class="fas fa-bolt text-green-500"></i>
+                    </div>
+                    <p class="text-xs mt-1 font-medium">+125 XP</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex space-x-3">
+            <a href="home.html" class="bg-gray-200 py-3 px-6 rounded-full w-1/2 text-center font-semibold text-gray-700">
+                Go Home
+            </a>
+            <a href="boss.html" class="btn-primary text-white py-3 px-6 rounded-full w-1/2 text-center font-semibold">
+                Boss Level <i class="fas fa-chevron-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between steps
+        document.getElementById('nextToStep2').addEventListener('click', function() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        });
+
+        // Pizza distribution interaction
+        let selectedPizza = null;
+        let pizzaServed = [false, false, false];
+        
+        // Pizza selection
+        document.querySelectorAll('.draggable').forEach(pizza => {
+            pizza.addEventListener('click', function() {
+                // Deselect previously selected pizza
+                if (selectedPizza) {
+                    selectedPizza.classList.remove('ring-2', 'ring-orange-500');
+                }
+                
+                // Select clicked pizza
+                this.classList.add('ring-2', 'ring-orange-500');
+                selectedPizza = this;
+            });
+        });
+        
+        // Friend selection for serving
+        document.querySelectorAll('.character').forEach((friend, index) => {
+            friend.addEventListener('click', function() {
+                if (selectedPizza && !pizzaServed[index]) {
+                    // Make plate visible
+                    document.getElementById('plate' + (index + 1)).classList.add('visible');
+                    
+                    // Move pizza to friend
+                    selectedPizza.style.opacity = '0.5';
+                    selectedPizza.style.pointerEvents = 'none';
+                    
+                    // Make friend happy
+                    this.classList.add('has-pizza');
+                    
+                    // Mark as served
+                    pizzaServed[index] = true;
+                    selectedPizza = null;
+                    
+                    // Check if all friends are served
+                    if (pizzaServed.every(served => served)) {
+                        // Show feedback and enable continue button
+                        document.getElementById('step1-feedback').classList.add('feedback-visible');
+                        document.getElementById('continueToStep3').classList.remove('opacity-50', 'pointer-events-none');
+                    }
+                }
+            });
+        });
+        
+        // Continue to step 3
+        document.getElementById('continueToStep3').addEventListener('click', function() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        });
+        
+        // Pizza cutting interaction
+        let pizza4Cut = false;
+        let pizza5Cut = false;
+        
+        document.getElementById('cut-pizza4').addEventListener('click', function() {
+            // Hide cut button
+            this.style.display = 'none';
+            
+            // Show cut pizza
+            document.getElementById('pizza4-cut').classList.add('pizza');
+            pizza4Cut = true;
+            
+            checkAllCut();
+        });
+        
+        document.getElementById('cut-pizza5').addEventListener('click', function() {
+            // Hide cut button
+            this.style.display = 'none';
+            
+            // Show cut pizza
+            document.getElementById('pizza5-cut').classList.add('pizza');
+            pizza5Cut = true;
+            
+            checkAllCut();
+        });
+        
+        function checkAllCut() {
+            if (pizza4Cut && pizza5Cut) {
+                // Show slices distribution
+                document.getElementById('slices-distribution').classList.remove('hidden');
+                
+                // Show feedback and enable finalize button
+                setTimeout(() => {
+                    document.getElementById('step2-feedback').classList.add('feedback-visible');
+                    document.getElementById('finalizeLevel').classList.remove('opacity-50', 'pointer-events-none');
+                }, 1500);
+            }
+        }
+        
+        // Finalize level button
+        document.getElementById('finalizeLevel').addEventListener('click', function() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html> 

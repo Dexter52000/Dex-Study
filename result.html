@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex'Study - Course Completion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F9F9F9;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B, #FF9B6B);
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+        .certificate {
+            background: #FFFFFF;
+            border: 10px solid #FFD700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid #FFC107;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .certificate-seal {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF6B6B, #FF9B6B);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+            transform: rotate(-15deg);
+        }
+        .certificate-ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #FFD700;
+            color: #7B341E;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: bold;
+            z-index: 10;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFC107;
+            animation: confetti-fall 5s ease-in-out infinite;
+        }
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(500px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <a href="home.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100">
+            <i class="fas fa-arrow-left text-gray-500"></i>
+        </a>
+        <h1 class="text-lg font-bold">Course Completion</h1>
+        <div class="w-10 h-10"></div> <!-- Spacer for centering the title -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="px-6 py-4">
+        <!-- Confetti Animation -->
+        <div id="confetti-container" class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Confetti will be added dynamically via JS -->
+        </div>
+        
+        <!-- Certificate -->
+        <div class="certificate rounded-xl p-6 mx-auto mb-6 relative">
+            <div class="certificate-ribbon text-xs">OFFICIAL</div>
+            
+            <!-- Certificate Header -->
+            <div class="text-center mb-4">
+                <h2 class="text-2xl font-bold text-orange-800">Certificate of Achievement</h2>
+                <div class="w-24 h-1 bg-orange-800 mx-auto mt-1"></div>
+            </div>
+            
+            <!-- Certificate Content -->
+            <div class="text-center mb-4">
+                <p class="text-gray-500 mb-3">This certifies that</p>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Pizza Chef</h3>
+                <p class="text-gray-500 mb-4">has successfully completed</p>
+                <h4 class="text-lg font-bold text-orange-600 mb-1">Pizza Fractions Mastery</h4>
+                <p class="text-sm text-gray-600">With Excellence and Creativity</p>
+            </div>
+            
+            <!-- Certificate Details -->
+            <div class="flex justify-between text-sm text-gray-600 mt-8">
+                <div class="text-center">
+                    <div class="border-t border-gray-300 pt-1">
+                        <p class="font-medium">May 15, 2023</p>
+                        <p class="text-xs">Completion Date</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="border-t border-gray-300 pt-1">
+                        <p class="font-medium">100%</p>
+                        <p class="text-xs">Score</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="border-t border-gray-300 pt-1">
+                        <p class="font-medium">Master</p>
+                        <p class="text-xs">Level</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certificate Seal -->
+            <div class="certificate-seal">
+                <i class="fas fa-pizza-slice text-white text-3xl"></i>
+            </div>
+        </div>
+        
+        <!-- Course Summary -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm mb-6">
+            <h2 class="font-bold text-lg mb-3">Course Summary</h2>
+            
+            <!-- Skills Learned -->
+            <div class="mb-5">
+                <h3 class="text-sm font-medium text-gray-700 mb-2">Skills Mastered:</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs">Basic Fractions</span>
+                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs">Fraction Addition</span>
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs">Fraction Comparison</span>
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Word Problems</span>
+                    <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs">Area Calculation</span>
+                </div>
+            </div>
+            
+            <!-- Favorite Lessons -->
+            <div class="mb-5">
+                <h3 class="text-sm font-medium text-gray-700 mb-2">Favorite Lessons:</h3>
+                <ul class="text-sm text-gray-700 space-y-2">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>Pizza Party Word Problem</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                        <span>Pizza Size Comparison Challenge</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Time Spent -->
+            <div class="bg-gray-50 p-3 rounded-xl mb-2">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm font-medium">Total Time:</p>
+                        <p class="text-xs text-gray-500">Practice makes perfect!</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-orange-500">45 minutes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Next Steps -->
+        <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-5 text-white mb-6">
+            <h2 class="font-bold text-lg mb-2">Ready for More?</h2>
+            <p class="text-sm text-white text-opacity-90 mb-4">
+                Continue your math journey with these recommended courses:
+            </p>
+            <ul class="text-sm space-y-2">
+                <li class="flex items-start">
+                    <i class="fas fa-arrow-circle-right mt-1 mr-2"></i>
+                    <span>Decimals & Percentages Adventure</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-arrow-circle-right mt-1 mr-2"></i>
+                    <span>Geometry Explorer: Shapes & Areas</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Share Button -->
+        <button id="share-btn" class="btn-primary text-white py-3 px-6 rounded-full w-full text-center font-semibold mb-4">
+            <i class="fas fa-share-alt mr-2"></i> Share Your Achievement
+        </button>
+        
+        <!-- Download Button -->
+        <button id="download-btn" class="bg-gray-200 text-gray-700 py-3 px-6 rounded-full w-full text-center font-semibold">
+            <i class="fas fa-download mr-2"></i> Download Certificate
+        </button>
+    </div>
+
+    <script>
+        // Create confetti effect
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            const colors = ['#FF6B6B', '#FFD700', '#4CAF50', '#2196F3', '#9C27B0'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.width = `${Math.random() * 10 + 5}px`;
+                confetti.style.height = `${Math.random() * 10 + 5}px`;
+                confetti.style.opacity = Math.random();
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confetti.style.animationDelay = `${Math.random() * 5}s`;
+                
+                confettiContainer.appendChild(confetti);
+            }
+        }
+        
+        // Initialize confetti on page load
+        window.onload = function() {
+            createConfetti();
+        };
+        
+        // Share button functionality (simplified for prototype)
+        document.getElementById('share-btn').addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'I completed Pizza Fractions Mastery!',
+                    text: 'I just earned my Pizza Master certificate on Dex\'Study app!',
+                    url: window.location.href
+                })
+                .catch(error => console.log('Error sharing:', error));
+            } else {
+                alert('Sharing is not available on your device. In the full app, you would be able to share your certificate!');
+            }
+        });
+        
+        // Download button functionality (simplified for prototype)
+        document.getElementById('download-btn').addEventListener('click', function() {
+            alert('In the full app, this would download a PDF of your certificate!');
+        });
+    </script>
+</body>
+</html> 

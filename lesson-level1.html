@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Slices: Introduction - Dex'Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #FFF7F7;
+            max-width: 393px;
+            margin: 0 auto;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .pizza-container {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .pizza {
+            width: 100%;
+            height: 100%;
+            background-color: #FFC278;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 10px solid #E89B3D;
+        }
+        .pizza-topping {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #D62828;
+            border-radius: 50%;
+        }
+        .slice-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50%;
+            height: 2px;
+            background-color: #E89B3D;
+            transform-origin: left;
+            z-index: 2;
+        }
+        .slice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 50% 100%);
+            transform-origin: left center;
+            background-color: #FFC278;
+            transition: transform 0.3s ease;
+        }
+        .slice.active {
+            transform: translateX(20px);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+        .slice-label {
+            position: absolute;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+        .progress-step {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFD8D8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #FF6B6B;
+            position: relative;
+        }
+        .progress-step.active {
+            background-color: #FF6B6B;
+            color: white;
+        }
+        .progress-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: calc(100% - 20px);
+            height: 2px;
+            background-color: #FFD8D8;
+            transform: translateY(-50%);
+        }
+        .progress-step.active:not(:last-child)::after {
+            background-color: #FF6B6B;
+        }
+        .interactive-button {
+            transition: all 0.2s ease;
+        }
+        .interactive-button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <header class="bg-white p-5 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <div class="flex items-center">
+            <a href="home.html" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mr-3">
+                <i class="fas fa-arrow-left text-gray-500"></i>
+            </a>
+            <h1 class="text-xl font-bold">Pizza Slices: Intro</h1>
+        </div>
+        <div class="flex items-center">
+            <button class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <i class="fas fa-volume-up text-gray-500"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Progress Tracker -->
+    <div class="px-5 py-4 bg-white">
+        <div class="flex justify-between items-center">
+            <div class="progress-step active">
+                1
+            </div>
+            <div class="progress-step">
+                2
+            </div>
+            <div class="progress-step">
+                3
+            </div>
+            <div class="progress-step">
+                4
+            </div>
+            <div class="progress-step">
+                5
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="p-5">
+        <!-- Lesson Content -->
+        <section class="mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm mb-5">
+                <h2 class="text-xl font-bold mb-3">What Are Fractions?</h2>
+                <p class="mb-4">Fractions are parts of a whole. Just like slices of a pizza! Let's learn with pizza 🍕</p>
+                
+                <div class="pizza-container mb-6" id="pizza-demo">
+                    <div class="pizza" id="whole-pizza">
+                        <!-- Pizza toppings will be added by JavaScript -->
+                    </div>
+                    <div class="text-center mt-4">
+                        <div class="text-3xl font-bold text-red-500" id="fraction-display">1 Whole Pizza</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-4">
+                    <p class="mb-2 text-gray-600">Select how many equal slices:</p>
+                    <div class="flex justify-center space-x-3">
+                        <button class="slice-btn w-12 h-12 rounded-full bg-red-100 text-red-500 font-bold hover:bg-red-200 interactive-button" data-slices="2">2</button>
+                        <button class="slice-btn w-12 h-12 rounded-full bg-red-100 text-red-500 font-bold hover:bg-red-200 interactive-button" data-slices="4">4</button>
+                        <button class="slice-btn w-12 h-12 rounded-full bg-red-100 text-red-500 font-bold hover:bg-red-200 interactive-button" data-slices="6">6</button>
+                        <button class="slice-btn w-12 h-12 rounded-full bg-red-100 text-red-500 font-bold hover:bg-red-200 interactive-button" data-slices="8">8</button>
+                    </div>
+                </div>
+                
+                <div class="mb-5">
+                    <p class="text-center mb-2 text-gray-600">Tap on a slice to select it</p>
+                    <div id="fraction-equation" class="text-center text-lg font-bold">
+                        <span id="selected-count">0</span>/<span id="total-slices">1</span> = <span id="decimal-result">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Explanation Card -->
+            <div class="bg-blue-50 p-5 rounded-2xl shadow-sm mb-6">
+                <div class="flex mb-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mr-3">
+                        <i class="fas fa-lightbulb text-blue-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Learning Point</h3>
+                </div>
+                <p class="mb-3">A fraction shows how many parts of a whole we have.</p>
+                <p class="mb-3">The <strong>bottom number</strong> (denominator) tells us how many equal parts the whole is divided into.</p>
+                <p>The <strong>top number</strong> (numerator) tells us how many of those parts we're talking about.</p>
+            </div>
+            
+            <!-- Quick Quiz -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm mb-6">
+                <h3 class="text-lg font-bold mb-3">Quick Check</h3>
+                <p class="mb-4">If a pizza is cut into 8 equal slices and you eat 3 slices, what fraction of the pizza did you eat?</p>
+                
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button class="quiz-option p-3 border-2 border-gray-200 rounded-xl text-center hover:border-red-500 interactive-button" data-answer="wrong">
+                        3/5
+                    </button>
+                    <button class="quiz-option p-3 border-2 border-gray-200 rounded-xl text-center hover:border-red-500 interactive-button" data-answer="wrong">
+                        5/8
+                    </button>
+                    <button class="quiz-option p-3 border-2 border-gray-200 rounded-xl text-center hover:border-red-500 interactive-button" data-answer="correct">
+                        3/8
+                    </button>
+                    <button class="quiz-option p-3 border-2 border-gray-200 rounded-xl text-center hover:border-red-500 interactive-button" data-answer="wrong">
+                        8/3
+                    </button>
+                </div>
+                
+                <div id="quiz-feedback" class="hidden p-3 rounded-lg text-center font-medium"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Action Buttons -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white p-4 border-t border-gray-200 flex justify-between max-w-[393px] mx-auto">
+        <a href="home.html" class="px-5 py-3 border border-gray-300 rounded-full text-gray-700 font-medium flex items-center interactive-button">
+            <i class="fas fa-arrow-left mr-2"></i> Back
+        </a>
+        <a href="lesson-level1-2.html" class="px-6 py-3 bg-red-500 text-white rounded-full font-medium flex items-center shadow-md hover:bg-red-600 interactive-button">
+            Continue <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+    
+    <script>
+        // Function to randomly distribute pizza toppings
+        function addPizzaToppings() {
+            const pizza = document.getElementById('whole-pizza');
+            const pizzaSize = 280; // Size of pizza in pixels
+            const numToppings = 12;
+            
+            // Clear existing toppings
+            const toppings = document.querySelectorAll('.pizza-topping');
+            toppings.forEach(topping => topping.remove());
+            
+            for (let i = 0; i < numToppings; i++) {
+                const topping = document.createElement('div');
+                topping.className = 'pizza-topping';
+                
+                // Random position within the circle
+                let angle = Math.random() * Math.PI * 2;
+                let radius = Math.random() * (pizzaSize/2 - 30) + 20;
+                
+                let x = Math.cos(angle) * radius + pizzaSize/2 - 10;
+                let y = Math.sin(angle) * radius + pizzaSize/2 - 10;
+                
+                topping.style.left = x + 'px';
+                topping.style.top = y + 'px';
+                
+                pizza.appendChild(topping);
+            }
+        }
+        
+        // Function to create pizza slices
+        function createPizzaSlices(numSlices) {
+            const pizza = document.getElementById('whole-pizza');
+            const pizzaContainer = document.getElementById('pizza-demo');
+            
+            // Clear existing slices and lines
+            const existingSlices = document.querySelectorAll('.slice, .slice-line');
+            existingSlices.forEach(slice => slice.remove());
+            
+            let selectedCount = 0;
+            document.getElementById('selected-count').textContent = selectedCount;
+            document.getElementById('total-slices').textContent = numSlices;
+            document.getElementById('decimal-result').textContent = (selectedCount / numSlices).toFixed(2);
+            
+            for (let i = 0; i < numSlices; i++) {
+                // Create slice divider line
+                const line = document.createElement('div');
+                line.className = 'slice-line';
+                line.style.transform = `rotate(${(360 / numSlices) * i}deg)`;
+                pizza.appendChild(line);
+                
+                // Create slice
+                const slice = document.createElement('div');
+                slice.className = 'slice';
+                slice.style.transform = `rotate(${(360 / numSlices) * i}deg)`;
+                slice.style.clipPath = `polygon(50% 50%, ${50 - 50 * Math.sin(2 * Math.PI / numSlices / 2)}% ${50 - 50 * Math.cos(2 * Math.PI / numSlices / 2)}%, ${50 + 50 * Math.sin(2 * Math.PI / numSlices / 2)}% ${50 - 50 * Math.cos(2 * Math.PI / numSlices / 2)}%)`;
+                
+                slice.addEventListener('click', () => {
+                    if (slice.classList.contains('active')) {
+                        slice.classList.remove('active');
+                        selectedCount--;
+                    } else {
+                        slice.classList.add('active');
+                        selectedCount++;
+                    }
+                    
+                    document.getElementById('selected-count').textContent = selectedCount;
+                    document.getElementById('decimal-result').textContent = (selectedCount / numSlices).toFixed(2);
+                    
+                    // Update the fraction display
+                    if (selectedCount === 0) {
+                        document.getElementById('fraction-display').textContent = 'No Slices';
+                    } else if (selectedCount === numSlices) {
+                        document.getElementById('fraction-display').textContent = '1 Whole Pizza';
+                    } else {
+                        document.getElementById('fraction-display').textContent = `${selectedCount}/${numSlices} of a Pizza`;
+                    }
+                });
+                
+                pizza.appendChild(slice);
+            }
+            
+            document.getElementById('fraction-display').textContent = 'No Slices';
+        }
+        
+        // Initialize with a whole pizza
+        window.addEventListener('DOMContentLoaded', () => {
+            addPizzaToppings();
+            
+            // Set up slice button listeners
+            document.querySelectorAll('.slice-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const numSlices = parseInt(e.target.dataset.slices);
+                    createPizzaSlices(numSlices);
+                    
+                    // Update active button
+                    document.querySelectorAll('.slice-btn').forEach(b => {
+                        b.classList.remove('bg-red-500', 'text-white');
+                        b.classList.add('bg-red-100', 'text-red-500');
+                    });
+                    
+                    e.target.classList.remove('bg-red-100', 'text-red-500');
+                    e.target.classList.add('bg-red-500', 'text-white');
+                });
+            });
+            
+            // Set up quiz options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', (e) => {
+                    const answer = e.target.dataset.answer;
+                    const feedback = document.getElementById('quiz-feedback');
+                    
+                    feedback.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+                    
+                    if (answer === 'correct') {
+                        feedback.classList.add('bg-green-100', 'text-green-800');
+                        feedback.textContent = 'Correct! 3/8 is the right answer!';
+                        
+                        e.target.classList.add('border-green-500', 'bg-green-50');
+                    } else {
+                        feedback.classList.add('bg-red-100', 'text-red-800');
+                        feedback.textContent = 'Try again! Think about what each number represents.';
+                        
+                        e.target.classList.add('border-red-500', 'bg-red-50');
+                    }
+                    
+                    feedback.classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
