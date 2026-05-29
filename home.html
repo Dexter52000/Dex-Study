@@ -255,7 +255,7 @@
             <i class="fas fa-book-open text-xl"></i>
             <span class="text-xs mt-1">Lessons</span>
         </a>
-        <a href="#" class="tab-item text-gray-400 flex flex-col items-center py-2 flex-1">
+        <a href="boss.html" class="tab-item text-gray-400 flex flex-col items-center py-2 flex-1">
             <div class="w-14 h-14 rounded-full bg-red-500 flex items-center justify-center -mt-6">
                 <i class="fas fa-gamepad text-xl text-white"></i>
             </div>
@@ -275,23 +275,14 @@
         // For demonstration purposes, let's make the tab navigation work
         document.querySelectorAll('.tab-item').forEach(tab => {
             tab.addEventListener('click', function(e) {
-                // Only process links, not the play button
-                if (this.getAttribute('href') !== '#') {
-                    const currentPath = this.getAttribute('href');
-                    
-                    // Update active state on tabs
-                    document.querySelectorAll('.tab-item').forEach(t => {
-                        t.classList.remove('active');
-                        t.classList.add('text-gray-400');
-                    });
-                    
-                    this.classList.add('active');
-                    this.classList.remove('text-gray-400');
-                } else {
-                    // Prevent default for the play button
-                    e.preventDefault();
-                    alert('Game mode is coming soon!');
-                }
+                // Update active state on tabs
+                document.querySelectorAll('.tab-item').forEach(t => {
+                    t.classList.remove('active');
+                    t.classList.add('text-gray-400');
+                });
+
+                this.classList.add('active');
+                this.classList.remove('text-gray-400');
             });
         });
     </script>
